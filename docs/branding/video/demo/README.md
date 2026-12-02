@@ -15,15 +15,17 @@ About 2 minutes 38 seconds, 1920×1080, 30 fps, narrated. Built with HyperFrames
 
 ## Sources
 
-- `narration.txt` holds the script, one line per scene. Audio was made with macOS text to speech (voice Tessa, rate 178).
+- `narration.txt` holds the script, one line per scene. Audio was made with macOS text to speech (voice Michael (Kokoro-82M, am_michael, generated locally with npx hyperframes tts)).
 - `assets/clips` holds real Playwright recordings of https://secondlook.codewitheugene.top/app, sped up to fit the narration (1.2× to 1.7×).
 
 ## Rebuild
 
+The voice needs Python 3.12 or 3.13 with `kokoro-onnx` and `soundfile` installed. Point `HYPERFRAMES_PYTHON` at that Python.
+
 From this folder:
 
 ```bash
-while IFS='|' read -r id text; do say -v Tessa -r 178 -o assets/audio/$id.aiff "$text" && ffmpeg -loglevel error -y -i assets/audio/$id.aiff -c:a aac -b:a 64k assets/audio/$id.m4a && rm assets/audio/$id.aiff; done < narration.txt
+while IFS='|' read -r id text; do npx --yes hyperframes@0.9.72 tts "$text" -v am_michael -o assets/audio/$id.wav < /dev/null && ffmpeg -loglevel error -y -i assets/audio/$id.wav -c:a aac -b:a 96k assets/audio/$id.m4a && rm assets/audio/$id.wav; done < narration.txt
 ```
 ```bash
 npx --yes hyperframes@0.9.72 check
