@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+
+const languages = [["en", "English"], ["sw", "Kiswahili"], ["hi", "हिन्दी (Hindi)"], ["pt", "Português"], ["es", "Español"], ["fr", "Français"], ["id", "Bahasa Indonesia"], ["tl", "Tagalog"], ["ha", "Hausa"], ["yo", "Yorùbá"], ["ar", "العربية"], ["zh", "中文"]];
+const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "India"], ["BR", "Brazil"], ["NG", "Nigeria"], ["GB", "United Kingdom"], ["US", "United States"], ["PH", "Philippines"], ["ID", "Indonesia"]];
+---
+<Base title="Check a message · SecondLook" description="Check any message, letter or bill that asks you for money." noindex chrome={false} bodyClass="app-body">
+  <header class="appbar">
+    <div class="wrap appbar-in">
+      <Logo size={36} href="/app" label="SecondLook, new check" />
+      <nav class="appnav" aria-label="App">
+        <button type="button" class="chip chip-soft install-chip" hidden>Install</button>
+        <a class="chip chip-soft" href="/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap app">
+    <p class="banner err" role="alert" hidden></p>
+
+    <!-- NEW CHECK -->
+    <section class="view view-new" aria-labelledby="new-title">
+      <h1 id="new-title">What would you like to check?</h1>
+      <p class="lead">Paste a text, email or letter that asks you for money, or add a screenshot, photo or PDF.</p>
+      <form class="check-form">
+        <label class="visually-hidden" for="msg">Message</label>
+        <textarea id="msg" name="text" rows="6" maxlength="8000" placeholder="Paste the message here…"></textarea>
+        <div class="file-row">
+          <label class="btn btn-ghost file-btn"><input type="file" name="file" accept="image/*,application/pdf" hidden />Add a photo or PDF</label>
+          <span class="file-name small muted" aria-live="polite"></span>
+        </div>
+        <div class="selects">
+          <label>Explain it in
+            <select name="language">{languages.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          </label>
+          <label>Your country
+            <select name="country">{countries.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          </label>
+        </div>
+        <p class="small muted">Do not add card numbers, PINs or passwords. Codes and card numbers are masked automatically.</p>
+        <button class="btn btn-primary check-btn" type="submit">Check it</button>
+      </form>
+      <div class="samples">
+        <p class="eyebrow">Or try a sample</p>
+        <div class="sample-row">
+          <button type="button" class="chip chip-soft" data-sample="refund">Fake tax refund (Kenya)</button>
+          <button type="button" class="chip chip-soft" data-sample="bill">Wrong electricity bill</button>
+          <button type="button" class="chip chip-soft" data-sample="family">"New number" family message</button>
+          <button type="button" class="chip chip-soft" data-sample="parcel">Parcel fee with hidden AI trick</button>
+        </div>
+      </div>
+      <section id="install" class="card install-card" aria-labelledby="install-title">
+        <h2 id="install-title">Put SecondLook on your phone</h2>
+        <p class="muted install-text">Install it like an app. Then share any suspicious message straight into it from your phone's share menu.</p>
+        <button type="button" class="btn btn-lime install-btn" hidden>Install SecondLook</button>
+        <ol class="ios-steps small" hidden><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li></ol>
+      </section>
+      <section class="recent" hidden aria-labelledby="recent-title">
+        <h2 id="recent-title">Your recent checks</h2>
+        <ul></ul>
+      </section>
+    </section>
+
+    <!-- CASE -->
+    <section class="view view-case" hidden aria-live="polite">
+      <a class="arrow-link back" href="/app">← New check</a>
+      <div class="verdict card"><p class="eyebrow v-label">Checking…</p><h1 class="v-head">Reading the message</h1><p class="v-conf small"></p></div>
+      <div class="case-grid">
+        <div class="case-main">
+          <section class="explain card" hidden aria-labelledby="ex-title"><h2 id="ex-title">What this means</h2><ol class="sentences"></ol><p class="deadline" hidden></p></section>
+          <section class="actions" hidden aria-labelledby="act-title"><h2 id="act-title">Your next steps</h2><p class="small muted">Nothing is sent until you approve. Approving lets you copy or share it yourself.</p><div class="action-list"></div></section>
+          <section class="followup card" hidden aria-labelledby="fu-title">
+            <h2 id="fu-title">Waiting for their reply</h2>
+            <p class="muted">SecondLook checks back automatically in 14 days. If they reply sooner, paste it here and it will decide the next step.</p>
+            <form class="reply-form"><label class="visually-hidden" for="reply">Their reply</label><textarea id="reply" rows="3" placeholder="Paste their reply…" required></textarea><button class="btn btn-primary" type="submit">Review the reply</button></form>
+          </section>
+          <section class="evidence card" hidden aria-labelledby="ev-title"><h2 id="ev-title">Evidence</h2><ul class="ev-list"></ul></section>
+        </div>
+        <aside class="trace card" aria-labelledby="tr-title">
+          <h2 id="tr-title">Live trace</h2>
+          <ol class="steps-list"></ol>
+          <p class="small muted totals"></p>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="install-dialog" aria-labelledby="dlg-title">
+    <form method="dialog">
+      <Logo size={64} word={false} href={null} />
+      <h2 id="dlg-title">Install SecondLook</h2>
+      <p class="muted">Add it to your home screen. Then share any suspicious text, screenshot or letter straight into it.</p>
+      <ol class="ios-steps" hidden><li>Tap the <b>Share</b> button below.</li><li>Choose <b>Add to Home Screen</b>.</li></ol>
+      <div class="btn-row"><button type="button" class="btn btn-lime dlg-install">Install now</button><button class="btn btn-ghost" value="later">Not now</button></div>
+    </form>
+  </dialog>
+</Base>
+
+<script>
+  import { initApp } from "../scripts/app";
+  initApp();
+</script>
+
+<style is:global>
+  /* Global on purpose: the case view is rendered by script, which scoped styles cannot reach. Only this page loads it. */
+  .app-body { background: var(--canvas); }
+  .appbar { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--canvas) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-block: 10px; }
+  .appbar-in { display: flex; align-items: center; justify-content: space-between; }
+  .appnav { display: flex; gap: 8px; } .appnav .chip { text-decoration: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; min-block-size: 40px; }
+  .app { padding-block: 28px 120px; display: grid; gap: 20px; max-inline-size: 1100px; }
+  .view-new { display: grid; gap: 20px; max-inline-size: 720px; margin-inline: auto; inline-size: 100%; }
+  .view[hidden], .banner[hidden] { display: none; }
+  h1 { font-size: clamp(30px, 5vw, 44px); }
+  .check-form { display: grid; gap: 14px; }
+  textarea, select { font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius-s); padding: 14px; inline-size: 100%; }
+  textarea { field-sizing: content; min-block-size: 140px; resize: vertical; }
+  .selects { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .selects label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+  .file-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .file-btn { cursor: pointer; } .file-btn::before { content: none !important; }
+  .check-btn { justify-self: start; min-inline-size: 180px; }
+  .check-btn[disabled] { opacity: .6; cursor: progress; }
+  .sample-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sample-row button { cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; min-block-size: 40px; }
+  .install-card { display: grid; gap: 8px; }
+  .install-card h2 { font-size: 22px; margin: 0; }
+  .ios-steps { margin: 0; padding-inline-start: 1.2em; }
+  .recent ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .recent a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-s); text-decoration: none; background: var(--surface); }
+  .banner { padding: 12px 16px; border-radius: var(--radius-s); border: 1px solid var(--loss); color: var(--loss); font-weight: 700; }
+
+  .back { font-weight: 800; text-decoration: none; }
+  .verdict { display: grid; gap: 6px; border: 0; }
+  .verdict h1 { margin: 0; }
+  .verdict[data-label="scam"] { background: #c62828; color: #fff; }
+  .verdict[data-label="genuine_incorrect"] { background: var(--lime); color: var(--ink); }
+  .verdict[data-label="genuine"] { background: var(--indigo); color: #fff; }
+  .verdict[data-label="unsure"] { background: var(--surface); border: 1px solid var(--line); }
+  .verdict .eyebrow { color: inherit; opacity: .9; }
+  .verdict[data-running] .v-head::after { content: "…"; animation: dots 1.2s steps(3) infinite; display: inline-block; inline-size: 1ch; overflow: hidden; vertical-align: bottom; }
+  @keyframes dots { from { inline-size: 0; } to { inline-size: 1.2ch; } }
+  .case-grid { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .case-grid { grid-template-columns: 1fr 320px; align-items: start; } .trace { position: sticky; top: 84px; } }
+  .case-main { display: grid; gap: 20px; }
+  .case-grid > *, .case-main > *, .view-case { min-inline-size: 0; }
+  .verdict h1, .action pre, .sentences li { overflow-wrap: anywhere; }
+  .card h2 { font-size: 22px; }
+  .sentences { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 10px; }
+  .sentences li { line-height: 1.5; }
+  .cite { font: 800 12px/1 ui-monospace, Menlo, monospace; border: 0; background: var(--indigo); color: #fff; padding: 4px 6px; border-radius: 6px; margin-inline-start: 6px; cursor: pointer; vertical-align: 2px; }
+  .deadline { font-weight: 800; margin: 16px 0 0; }
+  .ev-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .ev-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--canvas); transition: border-color .3s, background-color .3s; }
+  .ev-list li.flash { border-color: var(--indigo-text); background: color-mix(in oklab, var(--lime) 25%, var(--canvas)); }
+  .ev-id { font: 800 12px/1.8 ui-monospace, Menlo, monospace; background: var(--ink); color: #fff; padding: 0 6px; border-radius: 6px; }
+  .ev-w { font: 800 13px/1.8 ui-monospace, Menlo, monospace; white-space: nowrap; }
+  .ev-w.pos { color: var(--loss); } .ev-w.neg { color: var(--gain); } .ev-w.math { color: var(--warn); }
+  .ev-src { display: block; font-size: 13px; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; }
+  .ev-kind { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .action-list { display: grid; gap: 12px; }
+  .action { display: grid; gap: 10px; }
+  .action h3 { margin: 0; font-size: 18px; }
+  .action pre { white-space: pre-wrap; font: inherit; font-size: 15px; margin: 0; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px; max-block-size: 260px; overflow: auto; }
+  .action .btn { min-block-size: 44px; padding: 8px 18px; font-size: 15px; }
+  .action .btn::before { content: none !important; }
+  .action-status { font-size: 13px; font-weight: 800; }
+  .reply-form { display: grid; gap: 10px; }
+  .reply-form textarea { min-block-size: 90px; }
+  .reply-form .btn { justify-self: start; }
+  .steps-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps-list li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; }
+  .steps-list .dot { inline-size: 22px; block-size: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--line); }
+  .steps-list .ok .dot { background: var(--gain); color: #fff; }
+  .steps-list .failed .dot { background: var(--loss); color: #fff; }
+  .steps-list .pending .dot { background: var(--lime); color: var(--ink); animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { to { transform: scale(.75); } }
+  .steps-list b { display: block; } .steps-list span { color: var(--muted); font-size: 13px; }
+  .install-dialog { border: 0; border-radius: var(--radius-l); padding: 28px; max-inline-size: min(420px, calc(100vw - 32px)); background: var(--canvas); color: var(--text); text-align: center; }
+  .install-dialog::backdrop { background: rgb(18 18 24 / 0.6); }
+  .install-dialog form { display: grid; gap: 14px; justify-items: center; }
+  .install-dialog h2 { margin: 0; }
+  .install-dialog .ios-steps { text-align: start; }
+  .install-dialog .btn-row { justify-content: center; }
+</style>

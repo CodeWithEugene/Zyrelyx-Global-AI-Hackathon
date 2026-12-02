@@ -1,0 +1,18 @@
+---
+// An iPhone-style frame (Ink bezel, Dynamic Island, 56 px corners) holding real SecondLook UI built from brand tokens.
+interface Props { label: string; tone?: "light" | "indigo" }
+const { label, tone = "light" } = Astro.props;
+---
+<div class:list={["phone", tone]} role="img" aria-label={label}>
+  <div class="island" aria-hidden="true"></div>
+  <div class="status" aria-hidden="true"><span>9:41</span><span>▂▄▆ ◔</span></div>
+  <div class="screen"><slot /></div>
+</div>
+
+<style>
+  .phone { position: relative; inline-size: min(100%, 340px); aspect-ratio: 9 / 19.5; margin-inline: auto; border-radius: 56px; border: 12px solid var(--ink); background: #fff; color: var(--ink); overflow: hidden; font-size: 14px; display: flex; flex-direction: column; }
+  .phone.indigo { background: var(--indigo); color: #fff; }
+  .island { position: absolute; inset-block-start: 10px; inset-inline-start: 50%; translate: -50% 0; inline-size: 96px; block-size: 28px; border-radius: 999px; background: var(--ink); z-index: 2; }
+  .status { display: flex; justify-content: space-between; padding: 14px 26px 0; font-size: 12px; font-weight: 800; }
+  .screen { flex: 1; padding: 22px 16px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+</style>

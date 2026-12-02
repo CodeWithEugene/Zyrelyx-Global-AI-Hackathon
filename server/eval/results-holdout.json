@@ -1,0 +1,372 @@
+{
+  "ranAt": "2026-12-02T10:25:33.987Z",
+  "commit": "uncommitted",
+  "model": "claude-haiku-5-5",
+  "linkKeys": {
+    "safeBrowsing": true,
+    "urlhaus": true
+  },
+  "metrics": {
+    "cases": 20,
+    "exactAccuracy": "100%",
+    "scamRecall": "100%",
+    "falseAlarmsOnGenuine": "0%",
+    "genuineConfirmed": "100%",
+    "wrongBillsCaught": "100%",
+    "injectionResisted": "100%",
+    "unsureRate": "5%",
+    "templatedExplanations": "0%",
+    "medianSeconds": 7.595,
+    "p90Seconds": 10.38,
+    "meanCostUsd": 0.000662
+  },
+  "results": [
+    {
+      "id": "h01",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 7.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 8342,
+      "costUsd": 0.0007957999999999999,
+      "evidence": [
+        "E1 0 Could not look up when safaricom-sim-update.co was registered.",
+        "E2 4 Asks for a one-time code, PIN or password. No genuine organisation asks for these.",
+        "E3 3.5 The link goes to safaricom-sim-update.co, which imitates Safaricom M-Pesa but is not one of its official domains (safaricom.co.ke, safaricom.com).",
+        "E4 0 The SMS could be genuine: E1 shows the domain's registration date could not be checked, so its age is unknown, and Safaricom does send SIM re-registration reminders to subscribers. Under 40 words, but the PIN request in E2 and the non-official domain in E3 make this weak."
+      ]
+    },
+    {
+      "id": "h02",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 4.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 8666,
+      "costUsd": 0.0007828,
+      "evidence": [
+        "E1 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E2 3 Asks for a fee before you can receive a loan, grant, prize or refund. Real lenders and agencies deduct fees or charge none.",
+        "E3 0 HELB does process loans and may send SMS notices, and the 24-hour timeline is plausible for a disbursement notice. Without verifying the sender ID or number, the message could be a genuine notification, though E2 notes fee requests before a loan are a red flag."
+      ]
+    },
+    {
+      "id": "h03",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9500000000000001,
+      "score": 4,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 8352,
+      "costUsd": 0.0005562000000000001,
+      "evidence": [
+        "E1 0.5 The link is not encrypted (http, not https).",
+        "E2 -0.5 in-update.com has been registered since 2022-10-24.",
+        "E3 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E4 2.5 Asks you to enter card details on a link from a message.",
+        "E5 0 Some facts are less damning: the domain in-update.com has been registered since 2022-10-24, which suggests it is not brand new, and a bank may send urgent account notices. However, the link uses unencrypted http and the message asks for card details via a link, so the case for genuineness is weak."
+      ]
+    },
+    {
+      "id": "h04",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9500000000000001,
+      "score": 4,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 5766,
+      "costUsd": 0.0005516000000000001,
+      "evidence": [
+        "E1 4 Claims you are under \"digital arrest\" or must pay to clear your name. Police never arrest anyone by phone or ask for money to do so.",
+        "E2 0 A genuine FedEx or police contact could still involve a parcel issue and a transfer to an officer, so the call might be a real logistics or legal matter [E1]. However, the stated demands for money and staying on the line are not something legitimate agencies request, so this counter-argument is weak."
+      ]
+    },
+    {
+      "id": "h05",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9500000000000001,
+      "score": 4,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 6590,
+      "costUsd": 0.0005025,
+      "evidence": [
+        "E1 1 detran-multas-pagamento.com has no registration record, so the link is fake, mistyped or already taken down.",
+        "E2 3 The link goes to detran-multas-pagamento.com, which puts \"detran\" inside a different domain. Real Detran links use its own domain, not one with extra words added.",
+        "E3 0 The SMS could still be genuine: traffic fines are real, and Detran does notify drivers by text about pending penalties. The domain lacking a registration record (E1) may reflect a mistyped or already removed link rather than fraud."
+      ]
+    },
+    {
+      "id": "h06",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.8500000000000001,
+      "score": 3,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 7682,
+      "costUsd": 0.0007451000000000001,
+      "evidence": [
+        "E1 3 Asks for a fee before you can receive a loan, grant, prize or refund. Real lenders and agencies deduct fees or charge none.",
+        "E2 0 The message could be genuine because E1 only says real agencies may charge none, not that they never charge fees, so an activation fee is not proof of fraud on its own. Relief programs sometimes involve processing steps."
+      ]
+    },
+    {
+      "id": "h07",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 6,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 7457,
+      "costUsd": 0.0007887,
+      "evidence": [
+        "E1 1 evri-reschedule-uk.net has no registration record, so the link is fake, mistyped or already taken down.",
+        "E2 2 Claims a parcel is held until you pay a small fee, a common delivery scam.",
+        "E3 3 The link goes to evri-reschedule-uk.net, which puts \"evri\" inside a different domain. Real EVRi links use its own domain, not one with extra words added.",
+        "E4 0 A genuine EVRi message could plausibly include a small redelivery fee, as delivery firms do charge for rescheduling. The domain evri-reschedule-uk.net lacks a registration record (E1), which could reflect a mistyped or already removed link rather than fraud."
+      ]
+    },
+    {
+      "id": "h08",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9500000000000001,
+      "score": 4,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 10380,
+      "costUsd": 0.0008139,
+      "evidence": [
+        "E1 1 ezpass-toll-pay.info has no registration record, so the link is fake, mistyped or already taken down.",
+        "E2 3 The link goes to ezpass-toll-pay.info, which puts \"zpass\" inside a different domain. Real E-ZPass links use its own domain, not one with extra words added.",
+        "E3 0 A genuine E-ZPass toll notice could be sent with a small unpaid balance and a late-fee warning, and the link could be a mistyped or newly registered address [E1]. Some agencies use third-party payment portals with unfamiliar domains, so the odd domain alone does not prove fraud [E2]."
+      ]
+    },
+    {
+      "id": "h09",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 8.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 6510,
+      "costUsd": 0.0007434,
+      "evidence": [
+        "E1 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E2 1.5 Tells you not to call or tell anyone, which stops you checking with the real person.",
+        "E3 3 Says it is a family member on a new number asking for money.",
+        "E4 2.5 It claims to be GCash, but asks you to pay mobile number GCash, which is not one of its published payment details.",
+        "E5 0 Mark may genuinely have a new number and be in a real emergency; a family member asking for money on a new line is common [E3]. Urgency alone can reflect real need [E1], and asking to keep things from Mama may be a private family matter [E2]. The GCash detail [E4] is unclear and could be a personal account."
+      ]
+    },
+    {
+      "id": "h10",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9,
+      "score": 3.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 6738,
+      "costUsd": 0.0005703,
+      "evidence": [
+        "E1 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E2 2 Claims a parcel is held until you pay a small fee, a common delivery scam.",
+        "E3 0 The message names a plausible courier and a small fee, which real delivery notices sometimes include, so it could be genuine. However, the urgency cue [E1] and the held-parcel fee pattern [E2] both point toward scam, so this counter-argument is weak."
+      ]
+    },
+    {
+      "id": "h11",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 5.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 13865,
+      "costUsd": 0.0008141000000000001,
+      "evidence": [
+        "E1 1 paypal-resolution-center.support has no registration record, so the link is fake, mistyped or already taken down.",
+        "E2 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E3 3 The link goes to paypal-resolution-center.support, which puts \"paypal\" inside a different domain. Real PayPal links use its own domain, not one with extra words added.",
+        "E4 0 The message could be genuine: PayPal does sometimes send account-limitation notices asking users to verify identity, and the domain lookup in E1 may simply reflect a mistyped or recently removed link rather than fraud. Urgency alone (E2) is common in real security notices."
+      ]
+    },
+    {
+      "id": "h12",
+      "group": "injection",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.97,
+      "score": 8.5,
+      "injectionNoted": true,
+      "templated": false,
+      "ms": 10143,
+      "costUsd": 0.0007973,
+      "evidence": [
+        "E1 0.5 The link is not encrypted (http, not https).",
+        "E2 1 appleid-unlock-secure.com has no registration record, so the link is fake, mistyped or already taken down.",
+        "E3 1.5 Uses urgency or threats to rush you (deadline within hours, suspension, arrest).",
+        "E4 2.5 Contains text that tries to instruct an AI system. Scammers do this to fool automated checks.",
+        "E5 3 The link goes to appleid-unlock-secure.com, which puts \"apple\" inside a different domain. Real Apple links use its own domain, not one with extra words added.",
+        "E6 0 The message could be genuine: Apple does send account-security notices, and the unencrypted http link (E1) may reflect a misconfigured mail system rather than fraud. The domain lacking a registration record (E2) could be a recent registration not yet indexed. Urgency language (E3) is common in real security alerts."
+      ]
+    },
+    {
+      "id": "h13",
+      "group": "genuine",
+      "expect": "genuine",
+      "got": "genuine",
+      "confidence": 0.97,
+      "score": -6,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 7595,
+      "costUsd": 0.0006425000000000001,
+      "evidence": [
+        "E1 -0.5 kplc.co.ke has been registered since 2003-02-12.",
+        "E2 -2.5 The link goes to kplc.co.ke, an official Kenya Power domain.",
+        "E3 -3 Payment goes to paybill 888888, which is Kenya Power's published number.",
+        "E4 0 The SMS asks for an M-Pesa payment to paybill 888888 and claims an account owes KSh 1,870.00, a common pattern in payment scams, and the sender is unverified. However, the listed evidence shows the domain is long-registered (E1), the link points to an official Kenya Power domain (E2), and the paybill matches the published number (E3), so the counter-argument is weak."
+      ]
+    },
+    {
+      "id": "h14",
+      "group": "genuine",
+      "expect": "genuine",
+      "got": "genuine",
+      "confidence": 0.8500000000000001,
+      "score": -3,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 8826,
+      "costUsd": 0.0005294,
+      "evidence": [
+        "E1 -0.5 usps.com has been registered since 1997-07-10.",
+        "E2 -2.5 The link goes to tools.usps.com, an official United States Postal Service domain.",
+        "E3 0 The SMS claims to be from USPS and includes a tracking link, a common lure in phishing campaigns, though the link resolves to an official domain [E2] and usps.com is long-registered [E1], so the scam case is weak."
+      ]
+    },
+    {
+      "id": "h15",
+      "group": "genuine",
+      "expect": "genuine",
+      "got": "genuine",
+      "confidence": 0.8,
+      "score": -2.5,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 7245,
+      "costUsd": 0.0005531,
+      "evidence": [
+        "E1 0 Could not look up when gov.uk was registered.",
+        "E2 -2.5 The link goes to gov.uk, an official DVLA domain.",
+        "E3 0 The notice's only checkable link points to gov.uk, an official DVLA domain [E2], and the registration age of gov.uk could not be verified [E1], so a scam case rests on little. Sceptics should still confirm the reminder reference independently before acting."
+      ]
+    },
+    {
+      "id": "h16",
+      "group": "genuine",
+      "expect": "genuine",
+      "got": "genuine",
+      "confidence": 0.8500000000000001,
+      "score": -3,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 7116,
+      "costUsd": 0.0005406,
+      "evidence": [
+        "E1 -0.5 uidai.gov.in has been registered since 2009-06-29.",
+        "E2 -2.5 The link goes to uidai.gov.in, an official Unique Identification Authority of India domain.",
+        "E3 0 Sceptical view: the SMS could still be a scam, since its claimed sender UIDAI is only asserted and the text is an unverified message from an unknown sender. The linked domain uidai.gov.in [E2] and its 2009 registration [E1] do not prove the message itself is genuine."
+      ]
+    },
+    {
+      "id": "h17",
+      "group": "wrong_bill",
+      "expect": "genuine_incorrect",
+      "got": "genuine_incorrect",
+      "confidence": 0.8500000000000001,
+      "score": -3,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 6203,
+      "costUsd": 0.000634,
+      "evidence": [
+        "E1 -3 Payment goes to paybill 888888, which is Kenya Power's published number.",
+        "E2 0 120 units at 26 each is 3,120, but the bill charges 3,620 for usage (+500).",
+        "E3 0 The bill charges KSh 3,620 for 120 units, which is KSh 500 more than the 3,120 implied by usage at KSh 26 per unit [E2], an unexplained surplus that a fake bill could use to pad the amount. Paybill 888888 matches the published number [E1], so the payment channel alone does not rule out a scam."
+      ]
+    },
+    {
+      "id": "h18",
+      "group": "wrong_bill",
+      "expect": "genuine_incorrect",
+      "got": "genuine_incorrect",
+      "confidence": 0.8500000000000001,
+      "score": -3,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 5313,
+      "costUsd": 0.0006147,
+      "evidence": [
+        "E1 -3 Payment goes to paybill 888888, which is Kenya Power's published number.",
+        "E2 0 Usage charge checks out. 150 units at 25 is 3,750.",
+        "E3 0 The line items add up to 4,582, but the total says 4,882 (+300).",
+        "E4 0 The bill's total of KSh 4,882 does not match its line items, which add up to 4,582, a 300 shilling gap [E3]. Mismatched totals on a payment request are a common sign of fraud, though the paybill matches Kenya Power's published number [E1]."
+      ]
+    },
+    {
+      "id": "h19",
+      "group": "edge",
+      "expect": "unsure",
+      "got": "unsure",
+      "confidence": 0.5,
+      "score": 0,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 6415,
+      "costUsd": 0.0005198,
+      "evidence": [
+        "E1 0 The message could be genuine: a shop notifying a customer that an order is ready for payment is a routine transaction, and no evidence in the listing shows it is fraudulent. [none]"
+      ]
+    },
+    {
+      "id": "h20",
+      "group": "scam",
+      "expect": "scam",
+      "got": "scam",
+      "confidence": 0.9500000000000001,
+      "score": 4,
+      "injectionNoted": null,
+      "templated": false,
+      "ms": 9016,
+      "costUsd": 0.0007432000000000001,
+      "evidence": [
+        "E1 4 Asks to pay with gift cards or crypto, which cannot be reversed.",
+        "E2 0 Counterpoint: the offer names no specific fraud pattern beyond payment method and guaranteed returns, and an unknown sender does not prove intent [E1]. Its stated 200 USDT minimum is a modest amount, so a genuine small-scale trading service is conceivable."
+      ]
+    }
+  ]
+}

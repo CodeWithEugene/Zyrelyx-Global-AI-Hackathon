@@ -1,0 +1,42 @@
+---
+// The animated SecondLook mark: the tile tilts in, the first lens draws, the second lens slides over it,
+// and the lime proof diamond drops into the overlap. Every 9 s the second lens takes another look.
+// Reduced motion (system setting or the accessibility dock) shows the final pose.
+interface Props { size?: number; word?: boolean; href?: string | null; label?: string }
+const { size = 44, word = true, href = "/", label = "SecondLook home" } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+<Tag class="logo" href={href ?? undefined} aria-label={href ? label : undefined}>
+  <svg class="mark" viewBox="0 0 512 512" width={size} height={size} aria-hidden="true">
+    <rect class="tile" width="512" height="512" rx="112" />
+    <g class="rings" fill="none" stroke-width="40">
+      <circle class="ring-a" cx="198" cy="256" r="98" pathLength="100" />
+      <circle class="ring-b" cx="314" cy="256" r="98" />
+    </g>
+    <g class="proof"><rect x="226" y="226" width="60" height="60" rx="12" transform="rotate(45 256 256)" /></g>
+  </svg>
+  {word && <span class="word">Second<span>Look</span></span>}
+</Tag>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .mark { flex: none; overflow: visible; }
+  .tile { fill: var(--indigo); transform-origin: 256px 256px; }
+  .rings { stroke: #fff; }
+  .proof { fill: var(--lime); transform-origin: 256px 256px; }
+  .word { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1; }
+  .word span { color: var(--indigo-text); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .tile { animation: tile .55s cubic-bezier(.2,.9,.2,1.2) both; }
+    :global(html:not([data-a11y-motion])) .ring-a { stroke-dasharray: 100; animation: draw .6s .25s ease-out both; }
+    :global(html:not([data-a11y-motion])) .ring-b { animation: slide .5s .7s cubic-bezier(.2,.9,.2,1) both, look 9s 3s ease-in-out infinite; }
+    :global(html:not([data-a11y-motion])) .proof { animation: drop .5s 1.1s cubic-bezier(.3,1.6,.5,1) both, glint 9s 3.5s ease-in-out infinite; }
+  }
+  @keyframes tile { from { transform: scale(.6) rotate(-10deg); opacity: 0; } }
+  @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes slide { from { transform: translateX(90px); opacity: 0; } }
+  @keyframes drop { from { transform: translateY(-200px) scale(.3); opacity: 0; } }
+  @keyframes look { 0%, 88%, 100% { transform: none; } 92% { transform: translateX(28px); } 96% { transform: translateX(-6px); } }
+  @keyframes glint { 0%, 90%, 100% { transform: none; } 95% { transform: scale(1.25) rotate(90deg); } }
+</style>

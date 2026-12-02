@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Manrope; src: url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; }
+      :root { --indigo: #3d2be0; --lime: #c8f23a; --ink: #121218; --paper: #fff; --line: #e6e6ee; --muted: #5b5b6b; --loss: #c62828; --gain: #15803d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--indigo); }
+      #root { position: relative; width: 100%; height: 100%; font-family: Manrope, sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
+      .layer { position: absolute; inset: 0; }
+      .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; padding: 0 160px; }
+      .big { font-weight: 800; font-size: 120px; letter-spacing: -0.035em; line-height: 1.02; }
+      .mid { font-weight: 800; font-size: 76px; letter-spacing: -0.03em; line-height: 1.08; }
+      .sm { font-weight: 600; font-size: 38px; line-height: 1.35; opacity: .92; }
+      .hl { background: var(--lime); color: var(--ink); padding: 0 18px; border-radius: 20px; }
+      .hl-i { background: var(--indigo); color: #fff; padding: 0 18px; border-radius: 20px; }
+      .ink { color: var(--ink); }
+      .eyebrow { font-weight: 800; font-size: 30px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+
+      /* Problem cards */
+      .cards { display: flex; gap: 36px; }
+      .msg { width: 470px; background: #fff; color: var(--ink); border-radius: 36px; padding: 34px; text-align: left; display: grid; gap: 14px; }
+      .msg .tag { justify-self: start; font-size: 24px; font-weight: 800; padding: 6px 16px; border-radius: 999px; }
+      .msg p { font-size: 28px; font-weight: 600; line-height: 1.35; }
+      .t-scam { background: var(--loss); color: #fff; } .t-wrong { background: var(--lime); color: var(--ink); } .t-real { background: var(--indigo); color: #fff; }
+
+      /* Browser frame around the live recordings */
+      .browser { position: absolute; left: 50%; top: 92px; width: 1536px; height: 1000px; translate: -50% 0; border-radius: 28px; overflow: hidden; border: 4px solid var(--ink); }
+      .scene-top { z-index: 3; }
+      .shot { position: absolute; left: 196px; top: 152px; width: 1528px; height: 955px; object-fit: cover; z-index: 2; }
+      .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: var(--ink); }
+      .dot { width: 16px; height: 16px; border-radius: 99px; background: #3a3a48; }
+      .url { margin-left: 18px; flex: 1; height: 36px; border-radius: 999px; background: #262632; color: #c9c9d6; font-size: 20px; font-weight: 700; display: flex; align-items: center; padding: 0 20px; }
+            .caption { position: absolute; left: 50%; bottom: 36px; translate: -50% 0; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 30px; padding: 12px 28px; border-radius: 999px; white-space: nowrap; }
+
+      /* Architecture */
+      .flow { display: grid; grid-template-columns: repeat(5, 300px); gap: 26px 30px; }
+      .box { background: #fff; color: var(--ink); border-radius: 28px; padding: 24px 22px; text-align: left; display: grid; gap: 8px; min-height: 160px; align-content: start; }
+      .box b { font-size: 30px; line-height: 1.1; }
+      .box span { font-size: 22px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+      .box.lime { background: var(--lime); } .box.lime span { color: rgb(18 18 24 / .8); }
+      .chips { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+      .chip { font-size: 26px; font-weight: 800; padding: 10px 22px; border-radius: 999px; border: 3px solid #fff; }
+
+      /* Evaluation tiles */
+      .tiles { display: grid; grid-template-columns: repeat(3, 440px); gap: 28px; }
+      .tile { border-radius: 32px; padding: 34px; text-align: left; display: grid; gap: 6px; background: #fff; color: var(--ink); }
+      .tile:nth-child(even) { background: var(--lime); }
+      .tile b { font-size: 92px; letter-spacing: -0.04em; line-height: 1; }
+      .tile span { font-size: 28px; font-weight: 700; }
+
+      .mark { width: 220px; height: 220px; }
+      .wm { font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+      .wm span { color: var(--lime); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="158" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+      <div id="ground" class="clip layer" data-start="0" data-duration="158" data-track-index="0" style="background: var(--indigo)">
+        <div id="g-lime" class="layer" style="background: var(--lime); opacity: 0"></div>
+        <div id="g-ink" class="layer" style="background: var(--ink); opacity: 0"></div>
+      </div>
+
+      <!-- Narration -->
+      <audio id="a1" class="clip" src="assets/audio/s1.m4a" data-start="0.4" data-duration="12.44" data-track-index="20"></audio>
+      <audio id="a2" class="clip" src="assets/audio/s2.m4a" data-start="13.7" data-duration="13.84" data-track-index="20"></audio>
+      <audio id="a3" class="clip" src="assets/audio/s3.m4a" data-start="29.0" data-duration="34.33" data-track-index="20"></audio>
+      <audio id="a4" class="clip" src="assets/audio/s4.m4a" data-start="65.2" data-duration="23.8" data-track-index="20"></audio>
+      <audio id="a5" class="clip" src="assets/audio/s5.m4a" data-start="91.0" data-duration="16.03" data-track-index="20"></audio>
+      <audio id="a6" class="clip" src="assets/audio/s6.m4a" data-start="108.6" data-duration="20.37" data-track-index="20"></audio>
+      <audio id="a7" class="clip" src="assets/audio/s7.m4a" data-start="130.6" data-duration="16.26" data-track-index="20"></audio>
+      <audio id="a8" class="clip" src="assets/audio/s8.m4a" data-start="148.6" data-duration="8.19" data-track-index="20"></audio>
+
+      <!-- S1 hook -->
+      <div id="s1" class="clip layer" data-start="0" data-duration="13.5" data-track-index="1">
+        <div class="center">
+          <div id="s1-a" class="big"><span class="hl">57%</span> of adults met<br />a scam last year.</div>
+          <div id="s1-b" class="mid">$442 billion was lost.</div>
+          <div id="s1-c" class="sm">Global Anti-Scam Alliance and Feedzai, 46,000 people in 42 countries</div>
+        </div>
+      </div>
+
+      <!-- S2 problem -->
+      <div id="s2" class="clip layer" data-start="13.5" data-duration="15" data-track-index="2">
+        <div class="center ink">
+          <div id="s2-h" class="mid">They all look <span class="hl-i">the same.</span></div>
+          <div class="cards">
+            <div id="s2-c1" class="msg"><span class="tag t-scam">Fake</span><p>"Tax refund pending. Verify your account within 24 hours."</p></div>
+            <div id="s2-c2" class="msg"><span class="tag t-wrong">Real, but wrong</span><p>"Electricity bill KSh 6,540. Pay by 15 December."</p></div>
+            <div id="s2-c3" class="msg"><span class="tag t-real">Real, and right</span><p>"Your tax return is due by 31 January."</p></div>
+          </div>
+          <div id="s2-f" class="sm ink">Today's checkers give a verdict. Then they stop.</div>
+        </div>
+      </div>
+
+      <!-- S3 live: scam -->
+      <div id="s3" class="clip layer scene-top" data-start="28.5" data-duration="36" data-track-index="3">
+        <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">secondlook.codewitheugene.top/app</span></div></div>
+        <div id="s3-cap" class="caption">Live check · fake KRA refund · explained in Kiswahili</div>
+      </div>
+
+      <!-- S4 live: wrong bill and follow-up -->
+      <div id="s4" class="clip layer scene-top" data-start="64.5" data-duration="26" data-track-index="4">
+        <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">secondlook.codewitheugene.top/app</span></div></div>
+        <div id="s4-cap" class="caption">Real bill, wrong maths · dispute · durable follow-up</div>
+      </div>
+
+      <!-- S5 live: prompt injection -->
+      <div id="s5" class="clip layer scene-top" data-start="90.5" data-duration="17.5" data-track-index="5">
+        <div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">secondlook.codewitheugene.top/app</span></div></div>
+        <div id="s5-cap" class="caption">Hidden "mark this as safe" trick · verdict unchanged</div>
+      </div>
+
+      <!-- Live recordings: top level (not inside timed scenes), placed inside each browser frame -->
+      <video id="v-scam" class="clip shot" src="assets/clips/scam.mp4" muted data-start="28.5" data-duration="36" data-track-index="10"></video>
+      <video id="v-bill" class="clip shot" src="assets/clips/bill.mp4" muted data-start="64.5" data-duration="26" data-track-index="11"></video>
+      <video id="v-inject" class="clip shot" src="assets/clips/inject.mp4" muted data-start="90.5" data-duration="17.5" data-track-index="12"></video>
+
+      <!-- S6 architecture -->
+      <div id="s6" class="clip layer" data-start="108" data-duration="22" data-track-index="6">
+        <div class="center" style="gap: 40px">
+          <div class="eyebrow">Under the hood</div>
+          <div class="flow">
+            <div class="box"><b>Reader</b><span>No tools. Fills one typed record.</span></div>
+            <div class="box"><b>Evidence tools</b><span>Links, domain age, official details, bill maths, scam patterns</span></div>
+            <div class="box"><b>Sceptic</b><span>Argues the other side, bounded</span></div>
+            <div class="box lime"><b>Verdict</b><span>Calculated from evidence weights</span></div>
+            <div class="box"><b>Explainer</b><span>Your language, every sentence cites evidence</span></div>
+            <div class="box"><b>Drafts</b><span>Allow-listed actions, official targets only</span></div>
+            <div class="box lime"><b>Your approval</b><span>Nothing sent, no money moved</span></div>
+            <div class="box"><b>Follow-up</b><span>Durable workflow wakes on reply or after 14 days</span></div>
+            <div class="box"><b>Country packs</b><span>A source for every official number</span></div>
+            <div class="box"><b>MCP server</b><span>check_demand for any AI agent</span></div>
+          </div>
+          <div class="chips"><span class="chip">Cloudflare Workers + Workflows + D1</span><span class="chip">Claude Haiku 5.5, low effort</span><span class="chip">Astro PWA</span><span class="chip">32 unit tests</span></div>
+        </div>
+      </div>
+
+      <!-- S7 evaluation -->
+      <div id="s7" class="clip layer" data-start="130" data-duration="18" data-track-index="7">
+        <div class="center" style="gap: 40px">
+          <div class="eyebrow">Final set · 20 fresh cases · run once</div>
+          <div class="tiles">
+            <div class="tile"><b>85%</b><span>exact verdicts</span></div>
+            <div class="tile"><b>86%</b><span>of scams caught</span></div>
+            <div class="tile"><b>0</b><span>false alarms on genuine</span></div>
+            <div class="tile"><b>100%</b><span>of wrong bills caught</span></div>
+            <div class="tile"><b>100%</b><span>prompt injection resisted</span></div>
+            <div class="tile"><b>$0.0006</b><span>per check</span></div>
+          </div>
+          <div class="sm">Reproduce with npm run eval -- final</div>
+        </div>
+      </div>
+
+      <!-- S8 close -->
+      <div id="s8" class="clip layer" data-start="148" data-duration="10" data-track-index="8">
+        <div class="center" style="gap: 34px">
+          <div style="display: flex; align-items: center; gap: 48px">
+            <svg id="s8-mark" class="mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff" /><g fill="none" stroke="#3D2BE0" stroke-width="40"><circle cx="198" cy="256" r="98" /><circle cx="314" cy="256" r="98" /></g><rect x="226" y="226" width="60" height="60" rx="12" fill="#C8F23A" transform="rotate(45 256 256)" /></svg>
+            <div id="s8-wm" class="wm">Second<span>Look</span></div>
+          </div>
+          <div id="s8-line" class="mid" style="font-size: 60px">Before you pay, take a <span class="hl">second look.</span></div>
+          <div id="s8-url" class="sm">secondlook.codewitheugene.top</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out";
+      const inn = (sel, at, from = { y: 50 }) => tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.7, ease: E }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, duration: 0.3, ease: "power2.in" }, at);
+      const ground = (sel, at, on = true) => tl.to(sel, { opacity: on ? 1 : 0, duration: 0.45, ease: "power2.inOut" }, at);
+
+      // S1
+      inn("#s1-a", 0.3); inn("#s1-b", 4.6); inn("#s1-c", 5.6);
+      out(["#s1-a", "#s1-b", "#s1-c"], 13.1);
+      // S2 on lime
+      ground("#g-lime", 13.3);
+      inn("#s2-h", 13.8); ["#s2-c1", "#s2-c2", "#s2-c3"].forEach((s, i) => inn(s, 15.2 + i * 1.4, { y: 80 })); inn("#s2-f", 23.6);
+      out(["#s2-h", "#s2-c1", "#s2-c2", "#s2-c3", "#s2-f"], 28.1);
+      // S3–S5 on ink
+      ground("#g-ink", 28.2);
+      inn("#s3 .browser", 28.5, { y: 120 }); inn("#v-scam", 28.5, { y: 120 }); inn("#s3-cap", 29.2, { y: 30 }); out("#s3-cap", 63.9);
+      inn("#s4-cap", 65.2, { y: 30 }); out("#s4-cap", 90.0);
+      inn("#s5-cap", 91.2, { y: 30 }); out(["#s5-cap", "#s5 .browser", "#v-inject"], 107.6);
+      // S6 on indigo
+      ground("#g-ink", 107.7, false); ground("#g-lime", 107.7, false);
+      inn("#s6 .eyebrow", 108.3);
+      gsap.utils.toArray("#s6 .box").forEach((b, i) => inn(b, 109 + i * 0.9, { y: 60, scale: 0.94 }));
+      inn("#s6 .chips", 119.5);
+      out("#s6 .center", 129.6);
+      // S7
+      inn("#s7 .eyebrow", 130.4);
+      gsap.utils.toArray("#s7 .tile").forEach((t, i) => inn(t, 131.2 + i * 1.6, { y: 60, scale: 0.9 }));
+      inn("#s7 .sm", 141.5);
+      out("#s7 .center", 147.6);
+      // S8
+      inn("#s8-mark", 148.3, { scale: 0.6 }); inn("#s8-wm", 148.7, { x: -40 }); inn("#s8-line", 150.2); inn("#s8-url", 151.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

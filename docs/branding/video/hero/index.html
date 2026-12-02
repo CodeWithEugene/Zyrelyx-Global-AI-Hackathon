@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[
+    {"id":"color-indigo","type":"color","label":"Indigo","default":"#3D2BE0"},
+    {"id":"color-lime","type":"color","label":"Lime","default":"#C8F23A"},
+    {"id":"color-ink","type":"color","label":"Ink","default":"#121218"},
+    {"id":"words","type":"string","label":"Show words (yes for the full film, no for the website background)","default":"yes"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Manrope; src: url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; }
+      :root { --indigo: var(--color-indigo, #3d2be0); --lime: var(--color-lime, #c8f23a); --ink: var(--color-ink, #121218); --paper: #ffffff; --line: #e6e6ee; --muted: #5b5b6b; --gain: #15803d; --loss: #c62828; --surface: #f5f5f8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--indigo); }
+      #root { position: relative; width: 100%; height: 100%; font-family: Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+      .layer { position: absolute; inset: 0; }
+      .row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 140px; }
+      .t { font-weight: 800; font-size: 112px; letter-spacing: -0.03em; line-height: 1.02; }
+      .t span { display: inline-block; }
+      .hl { background: var(--lime); color: var(--ink); padding: 0 18px; border-radius: 22px; }
+      .hl-i { background: var(--indigo); color: #fff; }
+      .sub { font-weight: 600; font-size: 36px; line-height: 1.35; margin-top: 36px; }
+      .chip { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; padding: 8px 20px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+
+      /* iPhone-style frame: Ink bezel, Dynamic Island, 72 px corners, flat (no shadow) */
+      .phone { width: 500px; height: 1000px; border-radius: 72px; border: 16px solid var(--ink); background: var(--paper); overflow: hidden; position: relative; color: var(--ink); flex: none; }
+      .island { position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 140px; height: 40px; border-radius: 999px; background: var(--ink); z-index: 5; }
+      .status { display: flex; justify-content: space-between; padding: 22px 40px 0; font-size: 24px; font-weight: 800; height: 70px; }
+      .scr { padding: 18px 28px; display: grid; gap: 18px; align-content: start; }
+
+      /* A: messages */
+      .thread-head { text-align: center; font-size: 26px; font-weight: 800; padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+      .thread-head small { display: block; font-size: 20px; color: var(--muted); font-weight: 600; }
+      .bubble { background: var(--surface); border-radius: 30px 30px 30px 8px; padding: 22px 26px; font-size: 27px; font-weight: 600; line-height: 1.35; width: 410px; }
+      .bubble u { color: var(--indigo); text-decoration-thickness: 3px; }
+      .notif { position: absolute; left: 22px; right: 22px; top: 84px; background: var(--ink); color: #fff; border-radius: 30px; padding: 20px 24px; font-size: 22px; font-weight: 600; z-index: 4; display: grid; gap: 4px; }
+      .notif b { font-size: 22px; }
+
+      /* B: share sheet and live trace */
+      .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 44px 44px 0 0; padding: 30px 28px 50px; display: grid; gap: 22px; z-index: 3; }
+      .sheet h4 { font-size: 26px; font-weight: 800; }
+      .apps { display: flex; justify-content: space-between; }
+      .app { display: grid; justify-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--muted); }
+      .ico { width: 96px; height: 96px; border-radius: 24px; background: #d9d9e3; }
+      .ico.sl { background: var(--indigo); display: grid; place-items: center; }
+      .app.on { color: var(--ink); }
+      .tr { display: grid; gap: 16px; padding: 8px 0; }
+      .tr div { display: flex; align-items: center; gap: 18px; font-size: 28px; font-weight: 700; }
+      .tick { width: 44px; height: 44px; border-radius: 999px; background: var(--gain); color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 800; flex: none; }
+      .tr small { margin-left: auto; font-size: 22px; color: var(--muted); font-weight: 700; }
+
+      /* C: verdict */
+      .verdict { background: var(--loss); color: #fff; border-radius: 34px; padding: 28px; display: grid; gap: 10px; }
+      .verdict .tag { font-size: 22px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+      .verdict b { font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; }
+      .ev { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 18px 20px; border: 2px solid var(--line); border-radius: 26px; background: var(--surface); font-size: 24px; font-weight: 600; line-height: 1.3; }
+      .ev code { font: 800 22px/1.5 ui-monospace, Menlo, monospace; background: var(--indigo); color: #fff; padding: 0 10px; border-radius: 10px; }
+
+      /* D: approval */
+      .act { border: 2px solid var(--line); border-radius: 34px; padding: 28px; display: grid; gap: 16px; background: #fff; }
+      .act .st { font-size: 22px; font-weight: 800; color: var(--muted); }
+      .act h5 { font-size: 32px; font-weight: 800; line-height: 1.15; }
+      .act p { font-size: 24px; font-weight: 600; line-height: 1.35; background: var(--surface); border-radius: 20px; padding: 18px; }
+      .btns { display: flex; gap: 14px; }
+      .btn { font-size: 28px; font-weight: 800; padding: 18px 34px; border-radius: 999px; border: 3px solid var(--ink); }
+      .btn.p { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+      .ok { font-size: 30px; font-weight: 800; color: var(--gain); }
+
+      /* E: the mark, drawn from its 512 grid at 0.7 scale */
+      .mark { width: 360px; height: 360px; flex: none; }
+      .wm { font-size: 170px; font-weight: 800; letter-spacing: -0.045em; color: #fff; line-height: 1; }
+      .wm span { color: var(--lime); }
+      /* Background cut for the website hero: phones and floods only, so the site's own headline sits on top. */
+      .no-words .t, .no-words .sub, .no-words #e-row { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+      <!-- Ground: solid Indigo, with floods of solid Lime (B, D) and Indigo (C) opening from an object on screen. -->
+      <div id="ground" class="clip layer" data-start="0" data-duration="18" data-track-index="0" style="overflow: hidden; background: var(--indigo)">
+        <div id="flood-lime" class="layer" style="background: var(--lime); opacity: 0; clip-path: circle(0% at 50% 50%)"></div>
+        <div id="flood-indigo" class="layer" style="background: var(--indigo); opacity: 0; clip-path: circle(0% at 50% 50%)"></div>
+        <div id="flood-lime2" class="layer" style="background: var(--lime); opacity: 0; clip-path: circle(0% at 50% 50%)"></div>
+      </div>
+
+      <!-- A: a convincing text arrives -->
+      <div id="beat-a" class="clip layer" data-start="0" data-duration="4.6" data-track-index="1">
+        <div class="row">
+          <div style="width: 780px; color: #fff">
+            <div class="t"><span id="a-w1">A</span> <span id="a-w2">text</span> <span id="a-w3">asks</span><br /><span id="a-w4">for</span> <span id="a-w5" class="hl">money.</span></div>
+            <div id="a-sub" class="sub">It looks real. It has a deadline. You have seconds.</div>
+          </div>
+          <div id="a-phone" class="phone">
+            <div class="island"></div>
+            <div class="status"><span>9:41</span><span>▂▄▆ ◔</span></div>
+            <div id="a-notif" class="notif" data-layout-allow-overlap><b>KRA-INFO · now</b><span>Pending tax refund KSh 18,450…</span></div>
+            <div class="scr">
+              <div class="thread-head">KRA-INFO<small>Text message · Today 9:41</small></div>
+              <div id="a-bubble" class="bubble">KRA: You have a pending tax refund of KSh 18,450. Verify your account within 24 hours at <u>kra-refunds-ke.com</u> to avoid suspension.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B: share it into SecondLook, the evidence is gathered -->
+      <div id="beat-b" class="clip layer" data-start="4.3" data-duration="4.6" data-track-index="2">
+        <div class="row">
+          <div style="width: 780px; color: var(--ink)">
+            <div class="t"><span id="b-w1">Share</span> <span id="b-w2">it.</span><br /><span id="b-w3">Get</span> <span id="b-w4" class="hl hl-i">evidence.</span></div>
+            <div id="b-sub" class="sub">Links, official details, the maths and scam tricks, checked in seconds.</div>
+          </div>
+          <div id="b-phone" class="phone">
+            <div class="island"></div>
+            <div class="status"><span>9:41</span><span>▂▄▆ ◔</span></div>
+            <div class="scr">
+              <div class="thread-head">SecondLook<small>Live trace</small></div>
+              <div class="tr">
+                <div id="b-t1"><span class="tick">✓</span>Read safely<small>3.6 s</small></div>
+                <div id="b-t2"><span class="tick">✓</span>Check links<small>0.3 s</small></div>
+                <div id="b-t3"><span class="tick">✓</span>Official details<small>0.1 s</small></div>
+                <div id="b-t4"><span class="tick">✓</span>Scam patterns<small>0.1 s</small></div>
+                <div id="b-t5"><span class="tick">✓</span>Sceptic review<small>2.3 s</small></div>
+              </div>
+            </div>
+            <div id="b-sheet" class="sheet">
+              <h4>Share to</h4>
+              <div class="apps">
+                <div class="app"><span class="ico"></span>Messages</div>
+                <div class="app"><span class="ico"></span>Mail</div>
+                <div id="b-sl" class="app on"><span class="ico sl"><svg viewBox="0 0 512 512" width="80" height="80"><g fill="none" stroke="#fff" stroke-width="44"><circle cx="198" cy="256" r="98"/><circle cx="314" cy="256" r="98"/></g><rect x="226" y="226" width="60" height="60" rx="12" fill="#C8F23A" transform="rotate(45 256 256)"/></svg></span>SecondLook</div>
+                <div class="app"><span class="ico"></span>Notes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C: the verdict, calculated from evidence -->
+      <div id="beat-c" class="clip layer" data-start="8.6" data-duration="4.5" data-track-index="3">
+        <div class="row">
+          <div style="width: 780px; color: #fff">
+            <div class="t"><span id="c-w1">Proof,</span><br /><span id="c-w2">not</span> <span id="c-w3" class="hl">guesses.</span></div>
+            <div id="c-sub" class="sub">Every sentence links to its evidence. Hidden tricks cannot flip the verdict.</div>
+          </div>
+          <div id="c-phone" class="phone">
+            <div class="island"></div>
+            <div class="status"><span>9:41</span><span>▂▄▆ ◔</span></div>
+            <div class="scr">
+              <div id="c-verdict" class="verdict"><span class="tag">Scam · 97%</span><b>This is a scam. Do not click, pay or reply.</b></div>
+              <div id="c-e1" class="ev"><code>E4</code><span>The link imitates KRA. Official site: kra.go.ke</span></div>
+              <div id="c-e2" class="ev"><code>E2</code><span>Rushes you with a 24-hour deadline</span></div>
+              <div id="c-e3" class="ev"><code>E3</code><span>Promises an unexpected refund</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D: nothing leaves without your yes -->
+      <div id="beat-d" class="clip layer" data-start="12.8" data-duration="3.2" data-track-index="4">
+        <div class="row">
+          <div style="width: 860px; color: var(--ink)">
+            <div class="t" style="font-size: 100px"><span id="d-w1">Nothing</span> <span id="d-w2">is</span> <span id="d-w3">sent</span><br /><span id="d-w4">without</span><br /><span id="d-w5" class="hl hl-i">your yes.</span></div>
+          </div>
+          <div id="d-phone" class="phone">
+            <div class="island"></div>
+            <div class="status"><span>9:41</span><span>▂▄▆ ◔</span></div>
+            <div class="scr">
+              <div class="act">
+                <span id="d-st" class="st">Waiting for your approval</span>
+                <h5>Report the scam SMS to Safaricom</h5>
+                <p>Forward the message to 333 (free). This text pretends to be KRA and links to a fake site.</p>
+                <div class="btns"><span id="d-approve" class="btn p">Approve</span><span class="btn">Dismiss</span></div>
+                <span id="d-ok" class="ok">✓ Approved. Send it yourself.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E: the mark assembles, the wordmark lands, then it clears to frame 0 -->
+      <div id="beat-e" class="clip layer" data-start="15.8" data-duration="2.2" data-track-index="5">
+        <div id="e-row" class="row" style="gap: 64px">
+          <svg id="e-mark" class="mark" viewBox="0 0 512 512">
+            <rect id="e-tile" width="512" height="512" rx="112" fill="#fff" />
+            <g fill="none" stroke="#3D2BE0" stroke-width="40"><circle id="e-r1" cx="198" cy="256" r="98" /><circle id="e-r2" cx="314" cy="256" r="98" /></g>
+            <rect id="e-dia" x="226" y="226" width="60" height="60" rx="12" fill="#C8F23A" transform="rotate(45 256 256)" />
+          </svg>
+          <div>
+            <div id="e-word" class="wm">Second<span>Look</span></div>
+            <div id="e-line" class="sub" style="color: #fff; font-weight: 800; font-size: 46px; margin-top: 20px">Before you pay, take a <span class="hl" style="padding: 0 12px; border-radius: 14px">second look.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = window.__hyperframes?.getVariables?.() ?? {};
+      if (vars.words === "no") document.getElementById("root").classList.add("no-words");
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out";
+      const pop = (sel, at, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.8, ease: E }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, at);
+      const words = (ids, at) => ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, at + i * 0.12));
+      const fade = (sel, at) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, at);
+      const flood = (sel, at, x, y, open = true) => {
+        if (open) tl.set(sel, { opacity: 1 }, at);
+        tl.fromTo(sel, { clipPath: `circle(${open ? 0 : 150}% at ${x}% ${y}%)` }, { clipPath: `circle(${open ? 150 : 0}% at ${x}% ${y}%)`, duration: 0.5, ease: "power2.inOut" }, at);
+        if (!open) tl.set(sel, { opacity: 0 }, at + 0.55);
+      };
+
+      tl.set(["#flood-lime", "#flood-indigo", "#flood-lime2"], { opacity: 0 }, 0);
+
+      // A: 0–4.6
+      words(["#a-w1", "#a-w2", "#a-w3", "#a-w4", "#a-w5"], 0.2);
+      fade("#a-sub", 1.0);
+      pop("#a-phone", 0.1, { y: 240 });
+      tl.fromTo("#a-notif", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.9);
+      tl.to("#a-notif", { y: -160, opacity: 0, duration: 0.35, ease: "power2.in" }, 2.2);
+      tl.fromTo("#a-bubble", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: E }, 2.4);
+      out(["#a-w1", "#a-w2", "#a-w3", "#a-w4", "#a-w5", "#a-sub"], 4.1);
+      flood("#flood-lime", 4.2, 66, 50);
+      out("#a-phone", 4.3);
+
+      // B: 4.3–8.9
+      words(["#b-w1", "#b-w2", "#b-w3", "#b-w4"], 4.6);
+      fade("#b-sub", 5.2);
+      pop("#b-phone", 4.4, { y: 240 });
+      tl.fromTo("#b-sheet", { y: 420 }, { y: 0, duration: 0.55, ease: E }, 4.8);
+      tl.fromTo("#b-sl", { scale: 1 }, { scale: 1.14, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 5.6);
+      tl.to("#b-sheet", { y: 460, duration: 0.4, ease: "power2.in" }, 6.0);
+      ["#b-t1", "#b-t2", "#b-t3", "#b-t4", "#b-t5"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 6.3 + i * 0.28));
+      out(["#b-w1", "#b-w2", "#b-w3", "#b-w4", "#b-sub"], 8.4);
+      flood("#flood-indigo", 8.5, 66, 64);
+      tl.set("#flood-lime", { opacity: 0 }, 9.05);
+      out("#b-phone", 8.6);
+
+      // C: 8.6–13.1
+      words(["#c-w1", "#c-w2", "#c-w3"], 8.9);
+      fade("#c-sub", 9.4);
+      pop("#c-phone", 8.7, { y: 240 });
+      tl.fromTo("#c-verdict", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 9.6);
+      ["#c-e1", "#c-e2", "#c-e3"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 10.2 + i * 0.3));
+      out(["#c-w1", "#c-w2", "#c-w3", "#c-sub"], 12.6);
+      flood("#flood-lime2", 12.7, 66, 30);
+      out("#c-phone", 12.8);
+
+      // D: 12.8–16
+      words(["#d-w1", "#d-w2", "#d-w3", "#d-w4", "#d-w5"], 13.0);
+      pop("#d-phone", 12.9, { y: 240 });
+      tl.set("#d-ok", { opacity: 0 }, 0);
+      tl.fromTo("#d-approve", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 14.2);
+      tl.to("#d-st", { opacity: 0, duration: 0.15 }, 14.4);
+      tl.fromTo("#d-ok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 14.45);
+      out(["#d-w1", "#d-w2", "#d-w3", "#d-w4", "#d-w5", "#d-phone"], 15.5);
+      flood("#flood-lime2", 15.6, 66, 40, false);
+
+      // E: 15.8–18, the mark assembles like the site logo, then everything clears to the bare Indigo of frame 0
+      tl.fromTo("#e-tile", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: E }, 15.85);
+      tl.fromTo("#e-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 16.0);
+      tl.fromTo("#e-r2", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 16.15);
+      tl.fromTo("#e-dia", { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 16.35);
+      tl.fromTo("#e-word", { opacity: 0, clipPath: "inset(-40px 100% -20px 0)" }, { opacity: 1, clipPath: "inset(-40px 0% -20px 0)", duration: 0.4, ease: "power3.out" }, 16.3);
+      fade("#e-line", 16.55);
+      out("#e-row", 17.65);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

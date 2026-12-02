@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../site";
+---
+<Base title="Terms · SecondLook" description="The terms for using the SecondLook prototype.">
+  <PageHero eyebrow="Terms" title="Plain <span class='hl'>terms</span>" lead="SecondLook is a free prototype. Please read these before you rely on it." />
+  <section><div class="wrap prose">
+    <h2>Information, not advice</h2>
+    <p>SecondLook gives information and drafts. It is not legal, financial or professional advice, and it does not act for you. Verdicts are based on the evidence it could gather, which can be incomplete. A message marked genuine can still be fraudulent, and one marked a scam can be real.</p>
+    <h2>Always confirm</h2>
+    <p>Before you pay, contact the organisation using details from its official website or a document you already trust, not the ones in the message.</p>
+    <h2>You send, you decide</h2>
+    <p>SecondLook never sends messages or moves money. Anything you copy or share after approving a draft is sent by you, and you are responsible for it.</p>
+    <h2>Fair use</h2>
+    <p>Do not use SecondLook to test scams, overload the service or submit other people's private data without a good reason. Checks are rate limited.</p>
+    <h2>No warranty</h2>
+    <p>The prototype is provided as is, without warranty of any kind, and may change or stop at any time. To the extent the law allows, we are not liable for losses from relying on it.</p>
+    <p class="small muted">{SITE.disclaimer}</p>
+  </div></section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import PageHero from "../components/PageHero.astro";
+import { FAQ } from "../site";
+---
+<Base title="Questions about SecondLook · SecondLook" description="Answers about how SecondLook checks messages, what it does with your data, which countries it covers and what to do if you already paid.">
+  <PageHero eyebrow="FAQ" title="Straight <span class='hl'>answers</span>" lead="How SecondLook works, what it keeps, and what to do if you already paid." />
+  <section><div class="wrap faq-wrap"><Faq items={FAQ} /></div></section>
+</Base>
+<style>.faq-wrap { max-width: 880px; }</style>

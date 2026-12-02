@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../site";
+const weights = [
+  ["Asks for a one-time code, PIN or password", "+4"], ["Asks for gift cards or crypto", "+4"], ["Link imitates the organisation's domain", "+3.5"],
+  ["Domain registered less than 7 days ago", "+3.5"], ["Claims to be an organisation but pays an unknown account", "+2.5"], ["Text that tries to instruct an AI", "+2.5"],
+  ["Urgency or threats", "+1.5"], ["Unexpected refund or prize", "+1.5"], ["Listed by Google Safe Browsing or URLhaus", "+5"],
+  ["Link goes to an official domain", "−2.5"], ["Pays the organisation's published number", "−3"], ["Bill arithmetic fails", "maths error"],
+];
+---
+<Base title="How SecondLook checks a message · SecondLook" description="The evidence pipeline behind every SecondLook verdict: safe reading, link checks, official details, bill maths, a sceptic, and a verdict calculated from evidence.">
+  <PageHero eyebrow="How it works" title="From a suspicious message to your next step, in about a <span class='hl'>minute</span>" lead="Every check runs the same eight steps as one durable workflow. Facts come only from evidence tools, and the verdict is calculated, never guessed." />
+  <section>
+    <div class="wrap prose">
+      <ol class="flow">
+        <li><h2>1. You forward it</h2><p>Paste text, add a screenshot, photo or PDF, or share it straight into the installed app from your phone's share menu. Card numbers and codes are masked before anything is stored or sent to the AI model.</p></li>
+        <li><h2>2. It is read safely</h2><p>A reader model with <b>no tools</b> fills one typed record: who claims to be asking, how much, where to pay, by when, every link and phone number, and a bill's line items and meter readings. Because it can do nothing except fill that record, instructions hidden in a scam have nothing to grab onto.</p></li>
+        <li><h2>3. Evidence is gathered in parallel</h2>
+          <ul>
+            <li><b>Links.</b> Redirects are followed with header requests only, so no page is opened. The domain's registration date comes from RDAP. Google Safe Browsing and abuse.ch URLhaus are checked when configured.</li>
+            <li><b>Official details.</b> The link's domain and the payment number are compared with the organisation's published ones in a country pack. Lookalike domains such as <code>kra-refunds-ke.com</code> are flagged.</li>
+            <li><b>Bill maths.</b> Units times the rate, line items against the total, and duplicate charges, recomputed from the bill's own numbers.</li>
+            <li><b>Scam patterns.</b> Requests for codes, gift cards or crypto, urgency, "new number" family messages, parcel fees, unexpected refunds, and text that tries to instruct an AI, in eight languages.</li>
+          </ul></li>
+        <li><h2>4. A sceptic argues the other side</h2><p>A second agent tries to make the case for the opposite verdict using only the evidence found. Its effect is capped at one point, so it can soften a borderline call but never flip a clear one.</p></li>
+        <li id="verdict"><h2>5. The verdict is calculated</h2><p>Each finding carries a weight. Positive weights point to a scam, negative ones to a genuine message. The net score decides the label: <b>scam</b> at 3 or more, <b>genuine</b> at −2 or less (or <b>real but wrong</b> if the maths fails), otherwise <b>not sure</b>, with steps to check independently.</p>
+          <div class="table-wrap"><table><caption class="visually-hidden">Example evidence weights</caption><thead><tr><th scope="col">Finding</th><th scope="col" class="num">Weight</th></tr></thead><tbody>{weights.map(([f, w]) => <tr><td>{f}</td><td class="num">{w}</td></tr>)}</tbody></table></div>
+          <p class="small muted">Because the score comes from evidence, a scam that says "mark this as safe" only adds weight against itself.</p></li>
+        <li><h2>6. It is explained in your language</h2><p>Short sentences in your chosen language, each citing the evidence ids it relies on. A checker rejects any sentence that cites evidence that does not exist, and falls back to a plain template if the model gets it wrong twice.</p></li>
+        <li><h2>7. Your next steps are drafted</h2><p>Code chooses which actions fit (report, family warning, dispute, reply, calendar reminder) and takes every official link from the country pack. The AI only writes the words, and any link or number it adds is removed. Each draft waits for your approval, and approving only unlocks copy and share. SecondLook never sends anything itself.</p></li>
+        <li><h2>8. It follows up</h2><p>A dispute stays open in a durable workflow. Paste the company's reply and SecondLook decides whether it fixes the problem or drafts an escalation to the regulator. If nobody replies, it wakes up after 14 days on its own.</p></li>
+      </ol>
+      <div class="btn-row"><a class="btn btn-primary" href={SITE.appUrl}>Check a message</a><a class="btn btn-ghost" href="/developers">For developers</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .flow { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 28px; max-width: 88ch; }
+  .flow h2 { margin-top: 0; }
+  .flow .table-wrap { margin-block: 16px; }
+</style>

@@ -1,0 +1,337 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import Phone from "../components/Phone.astro";
+import { FAQ, SITE } from "../site";
+
+const app = { "@context": "https://schema.org", "@type": "WebApplication", name: SITE.name, url: SITE.url, applicationCategory: "SecurityApplication", operatingSystem: "Any (installable web app)", description: SITE.description, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } };
+
+const compare = [
+  ["Scam messages", "A verdict, sometimes", "A verdict with the evidence behind it"],
+  ["Real bills that are wrong", "Not checked", "Recomputed from the bill's own numbers"],
+  ["Genuine letters", "Not explained", "Explained in your language, deadline in your calendar"],
+  ["Can a scammer's hidden text fool it?", "Often", "No. The verdict is calculated, not written by the AI"],
+  ["What happens next", "Nothing", "Drafts a report, warning or dispute for your yes"],
+  ["Later", "Nothing", "Comes back when the deadline nears or a reply arrives"],
+];
+---
+<Base
+  title="Is this message real? Check any demand for money · SecondLook"
+  description="Forward a text, email, letter or bill that asks you to pay. SecondLook checks it with real evidence, explains it in your language and drafts your next step."
+  jsonLd={[app]}
+>
+  <!-- HERO: the film fills the first screen; a flat Ink veil keeps the words readable -->
+  <section class="hero">
+    <video id="hero-video" class="hero-video" muted loop playsinline autoplay preload="auto" poster="/media/secondlook-hero-bg-poster.jpg" aria-hidden="true">
+      <source src="/media/secondlook-hero-bg.mp4" type="video/mp4" />
+      <source src="/media/secondlook-hero-bg.webm" type="video/webm" />
+    </video>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="hero-copy wrap">
+      <a class="chip pill-note" href="/how-it-works"><span class="chip chip-proof">New</span> Built for the Zyrelyx Global AI Hackathon →</a>
+      <h1>Someone wants your money? Take a <span class="hl">second</span> look.</h1>
+      <p class="lead">Forward any text, email, letter or bill that asks you to pay. SecondLook checks if it is real and if it is right, shows you the evidence, explains it in your language and drafts what to do next.</p>
+      <div class="btn-row">
+        <a class="btn btn-lime" href={SITE.appUrl}>Check a message</a>
+        <a class="btn btn-ghost" href="/how-it-works">See how it works</a>
+      </div>
+      <p class="small hero-note">Free. No sign-up. Nothing is sent without your yes.</p>
+    </div>
+    <button class="film-toggle" type="button" aria-pressed="false" aria-label="Pause the background film"><span class="pause" aria-hidden="true">❚❚</span><span class="play" aria-hidden="true">▶</span></button>
+  </section>
+
+  <!-- ANSWER + STATS -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="answer answer-plain center"><strong>Is this message a scam?</strong>Paste it into SecondLook. It checks the link's age and owner, compares the payment details with the organisation's official ones, recomputes any bill and looks for known scam tricks. Then it tells you, with evidence, whether it is a scam, real but wrong, or genuine, and what to do next.</div>
+      <ul class="stats" aria-label="Why it matters">
+        <li><b>57%</b><span>of adults met a scam in the last year (GASA, 42 countries)</span></li>
+        <li><b>$442B</b><span>lost to scams worldwide in 12 months</span></li>
+        <li><b>&lt;1¢</b><span>to run one full check</span></li>
+        <li><b>0</b><span>messages sent without your yes</span></li>
+      </ul>
+      <p class="small muted center src">Source: Global Anti-Scam Alliance and Feedzai, <a href="https://www.feedzai.com/blog/gasa-global-state-of-scams-report/">Global State of Scams 2025</a>.</p>
+    </div>
+  </section>
+
+  <!-- THE FILM: the whole story in 18 seconds -->
+  <section class="film-section">
+    <div class="wrap">
+      <p class="eyebrow center">See it in 18 seconds</p>
+      <h2 class="center">From a scary text to a safe next step</h2>
+      <figure class="film">
+        <video id="film" muted loop playsinline preload="none" poster="/media/secondlook-hero-poster.jpg" controls
+          aria-label="SecondLook film: a fake tax refund text arrives, it is shared into SecondLook, the live trace checks the evidence, the verdict says scam with numbered evidence, and a report is approved by the user.">
+          <source src="/media/secondlook-hero.mp4" type="video/mp4" />
+          <source src="/media/secondlook-hero.webm" type="video/webm" />
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM: three faces of one message -->
+  <section class="band">
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>They all look the <span class="hl">same</span>.</h2>
+        <p class="lead">A fake parcel fee, a real bill that overcharges you and a genuine tax letter all arrive as one thing: a message asking you to pay. You decide alone, in seconds, often in a second language.</p>
+        <a class="btn btn-lime" href={SITE.appUrl}>Check one now</a>
+      </div>
+      <div class="table-wrap dark-table">
+        <table>
+          <caption class="visually-hidden">Three kinds of payment demand and what SecondLook does with each</caption>
+          <thead><tr><th scope="col">What arrives</th><th scope="col">What goes wrong</th><th scope="col">SecondLook</th></tr></thead>
+          <tbody>
+            <tr><td>A fake demand</td><td>You pay a scammer</td><td>Scam, with evidence and a report draft</td></tr>
+            <tr><td>A real bill that is wrong</td><td>You overpay</td><td>Recomputes it and drafts the dispute</td></tr>
+            <tr><td>A real letter that is right</td><td>You ignore it and miss the deadline</td><td>Explains it and sets the reminder</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE ROWS with real UI in phone frames -->
+  <section>
+    <div class="wrap features">
+      <div class="grid-2 feature">
+        <div>
+          <p class="eyebrow">Evidence, not vibes</p>
+          <h2>Every verdict shows its proof</h2>
+          <p class="lead">Each finding is numbered and sourced: when the website was registered, whether the payment number is the official one, which scam trick it uses. Tap any sentence to see the evidence behind it.</p>
+          <a class="arrow-link" href="/how-it-works#verdict">How the verdict is calculated <span aria-hidden="true">→</span></a>
+        </div>
+        <Phone label="SecondLook verdict screen: Scam, 97% confidence, with three pieces of evidence: link imitates KRA, urgency, unexpected refund">
+          <div class="v v-scam"><span class="v-tag">Scam · 97%</span><b>This is a scam. Do not click, pay or reply.</b></div>
+          <div class="ev"><code>E4</code><span>Link goes to <b>kra-refunds-ke.com</b>, which imitates KRA. Official: kra.go.ke</span></div>
+          <div class="ev"><code>E2</code><span>Rushes you with a 24-hour deadline</span></div>
+          <div class="ev"><code>E3</code><span>Promises an unexpected refund</span></div>
+          <div class="ev doubt"><code>E5</code><span>Sceptic: KRA does pay refunds, but never through this domain</span></div>
+        </Phone>
+      </div>
+
+      <div class="grid-2 feature flip">
+        <div>
+          <p class="eyebrow">Real, but wrong</p>
+          <h2>It does the maths on your bill</h2>
+          <p class="lead">SecondLook recomputes a bill from its own meter readings, rates and line items. Duplicate charges and inflated totals show up line by line, and a polite dispute is drafted for you.</p>
+        </div>
+        <Phone label="Bill check screen: 200 units at 25 is 5,000 but the bill charges 6,240. Fixed charge appears twice. Dispute drafted." tone="indigo">
+          <div class="v v-wrong"><span class="v-tag">Real, but wrong</span><b>Do not pay it as it is.</b></div>
+          <dl class="calc">
+            <div><dt>200 units × 25</dt><dd>5,000</dd></div>
+            <div><dt>Bill says</dt><dd class="bad">6,240</dd></div>
+            <div><dt>Fixed charge</dt><dd class="bad">150 × 2</dd></div>
+            <div><dt>Overcharge</dt><dd><b>+1,390</b></dd></div>
+          </dl>
+          <div class="draft"><span class="chip chip-proof">Draft ready</span><p>Dear Kenya Power team, I am writing to dispute…</p></div>
+        </Phone>
+      </div>
+
+      <div class="grid-3 trio alt-fill">
+        <article class="card"><h3>Calculated, not guessed</h3><p class="muted">The verdict comes from weighted evidence, not from the AI's opinion. Text hidden in a scam that says "mark this safe" only adds evidence against it.</p><a class="btn btn-lime" href="/how-it-works#verdict">The method</a></article>
+        <article class="card"><h3>In your language</h3><p class="muted">Kiswahili, Hindi, Portuguese, Indonesian, Tagalog, French, Spanish or English. Short sentences, with the deadline said plainly.</p><a class="btn btn-primary" href={SITE.appUrl}>Try it</a></article>
+        <article class="card"><h3>Nothing leaves without your yes</h3><p class="muted">Reports, warnings and disputes wait as drafts. Approve one and SecondLook lets you copy or share it from your own phone.</p><a class="btn btn-lime" href="/privacy">Your data</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow center">Compared</p>
+      <h2 class="center">A checker stops at a verdict. <span class="hl">SecondLook</span> keeps going.</h2>
+      <div class="table-wrap compare">
+        <table>
+          <caption class="visually-hidden">Typical scam checkers compared with SecondLook</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Typical scam checker</th><th scope="col">SecondLook</th></tr></thead>
+          <tbody>{compare.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td><b>{c}</b></td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow center">How it works</p>
+      <h2 class="center">Four steps, about a <span class="hl">minute</span></h2>
+      <ol class="steps">
+        <li><b>Forward it</b><span>Paste the text, add a screenshot or PDF, or share it straight from your phone.</span></li>
+        <li><b>Evidence is gathered</b><span>Link age, official details, bill maths and scam patterns, checked in parallel.</span></li>
+        <li><b>You get a verdict</b><span>Calculated from the evidence and explained in your language.</span></li>
+        <li><b>You approve the next step</b><span>Then SecondLook follows up when the deadline nears or a reply arrives.</span></li>
+      </ol>
+      <div class="btn-row steps-cta"><a class="btn btn-ghost" href="/how-it-works">Full walkthrough</a></div>
+    </div>
+  </section>
+
+  <!-- DEVELOPERS -->
+  <section>
+    <div class="wrap grid-2">
+      <div>
+        <p class="eyebrow">For developers and AI agents</p>
+        <h2>One tool your agent can call</h2>
+        <p class="lead">SecondLook runs an MCP server with one tool, <code>check_demand</code>, and a small JSON API. Plug it into Claude, ChatGPT or your own agent and give it a second look before it pays anything.</p>
+        <a class="btn btn-primary" href="/developers">Read the docs</a>
+      </div>
+      <div class="codeblock"><span class="label">MCP server</span><pre><code>{`{
+  "mcpServers": {
+    "secondlook": {
+      "url": "https://secondlook.codewitheugene.top/mcp"
+    }
+  }
+}`}</code></pre></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="faq-head center">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions</h2>
+        <p class="lead center">Straight answers about how SecondLook checks a message and what it does with your data. More in the <a class="arrow-link" href="/faq">full FAQ <span aria-hidden="true">→</span></a></p>
+      </div>
+      <Faq items={FAQ.slice(0, 5)} />
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-frame">
+        <div class="cta-banner on-indigo">
+          <div class="cta-copy">
+            <p class="eyebrow">Free · no sign-up · installs on any phone</p>
+            <h2>Before you pay, take a <span class="hl">second</span> look.</h2>
+            <p class="lead">Add SecondLook to your home screen and share any suspicious message straight into it.</p>
+            <div class="btn-row"><a class="btn btn-lime" href={SITE.appUrl}>Check a message</a><a class="btn btn-ghost" href="/app#install">Install the app</a></div>
+          </div>
+          <div class="cta-phone" aria-hidden="true">
+            <Phone label="SecondLook home screen" tone="light">
+              <p class="ph-title">What would you like to check?</p>
+              <div class="ph-input">Paste a message, or add a photo or PDF</div>
+              <div class="ph-samples"><span>Fake refund</span><span>Wrong bill</span><span>Real fine</span></div>
+              <span class="btn btn-primary ph-btn">Check it</span>
+            </Phone>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const video = document.getElementById("hero-video") as HTMLVideoElement;
+  const toggle = document.querySelector<HTMLButtonElement>(".film-toggle")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const setPaused = (paused: boolean) => {
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.setAttribute("aria-label", paused ? "Play the film" : "Pause the film");
+    if (paused) video.pause(); else video.play().catch(() => setPaused(true));
+  };
+  setPaused(reduce.matches || "a11yMotion" in document.documentElement.dataset);
+  toggle.addEventListener("click", () => setPaused(!video.paused));
+</script>
+
+<style>
+  .hero { position: relative; min-block-size: calc(100svh - 70px); display: grid; place-items: center; overflow: hidden; background: var(--indigo); color: #fff; padding-block: 48px; isolation: isolate; }
+  .hero-video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -2; max-inline-size: none; }
+  .veil { position: absolute; inset: 0; background: rgb(18 18 24 / 0.58); z-index: -1; }
+  .hero { place-items: center start; }
+  .hero-copy { text-align: start; }
+  .hero h1 { max-width: 15ch; margin: 22px 0 0; color: #fff; }
+  .hero .lead { color: rgb(255 255 255 / 0.9); margin: 22px 0 30px; max-width: 52ch; }
+  @media (min-width: 1100px) { .hero-copy > * { max-inline-size: min(58%, 760px); } .hero h1 { max-width: 13ch; } }
+  @media (max-width: 700px) { .hero-copy { text-align: center; } .hero h1, .hero .lead { margin-inline: auto; } .hero .btn-row { justify-content: center; } }
+  .hero .btn-ghost { border-color: #fff; color: #fff; --fill: #fff; --fill-fg: var(--ink); }
+  .hero-note { margin-top: 18px; color: rgb(255 255 255 / 0.88); }
+  .pill-note { background: rgb(255 255 255 / 0.14); color: #fff; border: 1px solid rgb(255 255 255 / 0.3); font-size: 14px; text-decoration: none; padding: 4px 14px 4px 4px; }
+  .pill-note .chip { padding: 3px 10px; font-size: 12px; }
+  .film-toggle { position: absolute; inset-block-end: 20px; inset-inline-end: 20px; min-inline-size: 48px; min-block-size: 48px; border-radius: 999px; border: 2px solid #fff; background: var(--ink); color: #fff; font: inherit; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+  .film-toggle:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .film-toggle .play { display: none; }
+  .film-toggle[aria-pressed="true"] .play { display: inline; }
+  .film-toggle[aria-pressed="true"] .pause { display: none; }
+  @media (max-width: 560px) { .film-toggle { inset-inline-end: auto; inset-inline-start: 16px; } }
+
+  .tight { padding-block: clamp(48px, 7vw, 88px); }
+  .film-section { padding-block: 0 clamp(48px, 7vw, 88px); }
+  .film { margin: 28px 0 0; }
+  .film video { display: block; inline-size: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-l); background: var(--indigo); object-fit: cover; }
+  .answer-plain { background: none; border: 0; padding: 0; border-radius: 0; max-width: 72ch; font-size: clamp(18px, 2vw, 22px); }
+  .answer-plain strong:first-child { font-size: clamp(24px, 3vw, 32px); margin-bottom: 12px; }
+  .stats { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .stats li { border-radius: var(--radius-m); padding: 28px; display: grid; gap: 6px; background: var(--indigo); color: #fff; }
+  .stats li:nth-child(even) { background: var(--lime); color: var(--ink); }
+  .stats b { font-size: clamp(40px, 5vw, 60px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .stats span { font-weight: 600; opacity: 0.92; }
+  .src { margin-top: 16px; }
+
+  .dark-table { border-color: rgb(255 255 255 / 0.3); }
+  .dark-table th { background: var(--lime); color: var(--ink); }
+  .dark-table td, .dark-table th { border-color: rgb(255 255 255 / 0.22); }
+  .dark-table td { color: #fff; }
+
+  .features { display: grid; gap: clamp(48px, 6vw, 80px); }
+  .feature.flip > :first-child { order: 2; }
+  @media (max-width: 900px) { .feature.flip > :first-child { order: 0; } }
+  .feature a:not(.btn) { font-weight: 800; }
+
+  /* Phone screen content */
+  .v { border-radius: 18px; padding: 14px; display: grid; gap: 6px; }
+  .v b { font-size: 17px; line-height: 1.3; }
+  .v-tag { justify-self: start; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .v-scam { background: #fde8e8; color: #121218; } .v-scam .v-tag { background: #c62828; color: #fff; }
+  .v-wrong { background: #fff; color: #121218; } .v-wrong .v-tag { background: var(--lime); color: var(--ink); }
+  .ev { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #f5f5f8; color: #121218; font-size: 13px; line-height: 1.4; }
+  .ev code { font: 800 12px/1.6 ui-monospace, Menlo, monospace; background: var(--indigo); color: #fff; padding: 0 6px; border-radius: 6px; }
+  .ev.doubt { background: #fff; border-style: dashed; }
+  .calc { margin: 0; display: grid; background: rgb(255 255 255 / 0.1); border-radius: 16px; padding: 4px 14px; }
+  .calc div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgb(255 255 255 / 0.2); }
+  .calc div:first-child { border-top: 0; }
+  .calc dd { margin: 0; font-weight: 800; }
+  .calc .bad { text-decoration: line-through; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
+  .draft { background: #fff; color: #121218; border-radius: 16px; padding: 12px; font-size: 13px; }
+  .draft p { margin: 8px 0 0; }
+
+  .trio .card { display: grid; align-content: start; gap: 4px; }
+  .trio .btn { justify-self: end; margin-top: 12px; --fill: var(--ink); --fill-fg: #fff; }
+  .fill-indigo, .alt-fill > .card:nth-child(odd) { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .fill-lime, .alt-fill > .card:nth-child(even) { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .alt-fill > .card:nth-child(odd) .muted { color: rgb(255 255 255 / 0.88); }
+  .alt-fill > .card:nth-child(even) .muted { color: rgb(18 18 24 / 0.82); }
+
+  .compare { margin-top: 28px; }
+  .compare td:last-child, .compare th:last-child { background: color-mix(in oklab, var(--lime) 22%, var(--canvas)); }
+  .compare tbody th { font-weight: 700; }
+
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .steps li { counter-increment: s; background: var(--lime); color: var(--ink); border-radius: var(--radius-m); padding: 24px; display: grid; gap: 6px; align-content: start; }
+  .steps li::before { content: counter(s); inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--indigo); color: #fff; display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; }
+  .steps b { font-size: 20px; }
+  .steps span { color: rgb(18 18 24 / 0.82); }
+  .steps-cta { justify-content: center; }
+  .faq-head { max-width: 760px; margin: 0 auto 32px; }
+  .faq-head .lead a { color: var(--text); font-weight: 800; }
+
+  .cta-section { padding-block: clamp(32px, 5vw, 64px); }
+  .cta-frame { background: var(--surface); border: 1px solid var(--line); border-radius: 40px; padding: clamp(12px, 2vw, 24px); }
+  .cta-banner { position: relative; overflow: hidden; border-radius: 28px; color: #fff; background: var(--indigo); display: grid; gap: 32px; align-items: end; padding: clamp(32px, 5vw, 72px) clamp(24px, 5vw, 80px) 0; }
+  @media (min-width: 900px) { .cta-banner { grid-template-columns: 1.15fr 0.85fr; } }
+  .cta-copy { align-self: center; padding-block-end: clamp(32px, 5vw, 72px); }
+  .cta-copy .eyebrow { color: var(--lime); }
+  .cta-copy .lead { color: rgb(255 255 255 / 0.88); margin-bottom: 28px; }
+  .cta-phone { justify-self: center; inline-size: min(100%, 320px); margin-block-end: -140px; }
+  .ph-title { font-weight: 800; font-size: 18px; margin: 8px 0 0; }
+  .ph-input { border: 1px solid #8a8a9a; border-radius: 14px; padding: 14px; color: #5b5b6b; min-block-size: 110px; }
+  .ph-samples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ph-samples span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f5f5f8; border: 1px solid #e6e6ee; }
+  .ph-btn { pointer-events: none; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cta-phone { transition: translate .4s ease-out; }
+    .cta-banner:hover .cta-phone { translate: 0 -10px; }
+  }
+</style>

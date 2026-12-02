@@ -1,0 +1,424 @@
+{
+  "KE": {
+    "name": "Kenya",
+    "report": [
+      {
+        "label": "Forward scam SMS to Safaricom",
+        "how": "Forward the message and the sender's number to 333 (free)",
+        "source": "https://www.safaricom.co.ke/fraud-awareness/m-pesa-fraud/fake-old-m-pesa-message"
+      },
+      {
+        "label": "Report to the DCI",
+        "how": "Call the DCI toll-free line 0800 722 203",
+        "source": "https://www.dci.go.ke/contact-us"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Kenya Revenue Authority",
+        "aliases": [
+          "KRA",
+          "iTax",
+          "eTIMS"
+        ],
+        "domains": [
+          "kra.go.ke",
+          "itax.kra.go.ke"
+        ],
+        "pay": [
+          {
+            "kind": "paybill",
+            "value": "222222"
+          }
+        ],
+        "source": "https://www.kra.go.ke/news-center/public-notices/2070-tax-payment-through-paybill-number-222222"
+      },
+      {
+        "name": "Kenya Power",
+        "aliases": [
+          "KPLC",
+          "Kenya Power and Lighting"
+        ],
+        "domains": [
+          "kplc.co.ke"
+        ],
+        "pay": [
+          {
+            "kind": "paybill",
+            "value": "888880"
+          },
+          {
+            "kind": "paybill",
+            "value": "888888"
+          }
+        ],
+        "source": "https://www.kplc.co.ke/customer-support"
+      },
+      {
+        "name": "Safaricom M-Pesa",
+        "aliases": [
+          "M-PESA",
+          "MPESA",
+          "Safaricom"
+        ],
+        "domains": [
+          "safaricom.co.ke",
+          "safaricom.com"
+        ],
+        "pay": [],
+        "source": "https://www.safaricom.co.ke"
+      },
+      {
+        "name": "eCitizen",
+        "aliases": [
+          "eCitizen",
+          "NTSA",
+          "Huduma"
+        ],
+        "domains": [
+          "ecitizen.go.ke",
+          "ntsa.go.ke",
+          "hudumakenya.go.ke"
+        ],
+        "pay": [
+          {
+            "kind": "paybill",
+            "value": "222222"
+          }
+        ],
+        "source": "https://www.kra.go.ke/news-center/public-notices/2070-tax-payment-through-paybill-number-222222"
+      },
+      {
+        "name": "Social Health Authority",
+        "aliases": [
+          "SHA",
+          "SHIF",
+          "NHIF"
+        ],
+        "domains": [
+          "sha.go.ke"
+        ],
+        "pay": [],
+        "source": "https://www.sha.go.ke"
+      }
+    ]
+  },
+  "IN": {
+    "name": "India",
+    "report": [
+      {
+        "label": "National Cyber Crime Reporting Portal",
+        "how": "Report at cybercrime.gov.in or call 1930",
+        "source": "https://cybercrime.gov.in"
+      },
+      {
+        "label": "Chakshu (Sanchar Saathi)",
+        "how": "Report suspected fraud calls, SMS and WhatsApp messages on Chakshu at sancharsaathi.gov.in",
+        "source": "https://sancharsaathi.gov.in/sfc/"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Income Tax Department",
+        "aliases": [
+          "Income Tax",
+          "ITD",
+          "IT Department"
+        ],
+        "domains": [
+          "incometax.gov.in",
+          "incometaxindia.gov.in"
+        ],
+        "pay": [],
+        "source": "https://www.incometax.gov.in"
+      },
+      {
+        "name": "India Post",
+        "aliases": [
+          "India Post",
+          "Speed Post"
+        ],
+        "domains": [
+          "indiapost.gov.in"
+        ],
+        "pay": [],
+        "source": "https://www.indiapost.gov.in"
+      },
+      {
+        "name": "Unique Identification Authority of India",
+        "aliases": [
+          "UIDAI",
+          "Aadhaar"
+        ],
+        "domains": [
+          "uidai.gov.in"
+        ],
+        "pay": [],
+        "source": "https://uidai.gov.in"
+      }
+    ]
+  },
+  "BR": {
+    "name": "Brazil",
+    "report": [
+      {
+        "label": "Your bank and the Pix MED refund",
+        "how": "Contact your bank at once in its app or service channel and contest the Pix under the Special Return Mechanism (MED)",
+        "source": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf"
+      },
+      {
+        "label": "Police report online",
+        "how": "File an online police report (boletim de ocorrência) through the Delegacia Virtual on gov.br, or at a police station",
+        "source": "https://www.gov.br/pt-br/servicos/registrar-ocorrencia-policial-online"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Receita Federal",
+        "aliases": [
+          "Receita",
+          "Receita Federal do Brasil"
+        ],
+        "domains": [
+          "gov.br"
+        ],
+        "pay": [],
+        "source": "https://www.gov.br/receitafederal"
+      },
+      {
+        "name": "Correios",
+        "aliases": [
+          "Correios"
+        ],
+        "domains": [
+          "correios.com.br"
+        ],
+        "pay": [],
+        "source": "https://www.correios.com.br"
+      }
+    ]
+  },
+  "NG": {
+    "name": "Nigeria",
+    "report": [
+      {
+        "label": "NCC consumer line",
+        "how": "Report the number to your network first. If it is not resolved, call the NCC toll-free line 622 with your complaint ticket number",
+        "source": "https://www.ncc.gov.ng/media-centre/press-releases/procedure-lodging-consumer-complaints"
+      },
+      {
+        "label": "EFCC",
+        "how": "Submit a petition online at efcc.gov.ng",
+        "source": "https://www.efcc.gov.ng/SubmitPetition"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Nigeria Revenue Service",
+        "aliases": [
+          "NRS",
+          "FIRS",
+          "Federal Inland Revenue Service"
+        ],
+        "domains": [
+          "nrs.gov.ng"
+        ],
+        "pay": [],
+        "source": "https://www.nrs.gov.ng"
+      },
+      {
+        "name": "Nigerian Communications Commission",
+        "aliases": [
+          "NCC"
+        ],
+        "domains": [
+          "ncc.gov.ng"
+        ],
+        "pay": [],
+        "source": "https://www.ncc.gov.ng"
+      }
+    ]
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "report": [
+      {
+        "label": "Forward scam texts to 7726",
+        "how": "Forward the text to 7726 (free)",
+        "source": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      },
+      {
+        "label": "Report scam emails to the NCSC",
+        "how": "Forward the email to report@phishing.gov.uk",
+        "source": "https://www.gov.uk/report-suspicious-emails-websites-phishing"
+      },
+      {
+        "label": "Report Fraud (formerly Action Fraud)",
+        "how": "If you lost money or were hacked, report at reportfraud.police.uk or call 0300 123 2040 (England, Wales and Northern Ireland). In Scotland call Police Scotland on 101",
+        "source": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "HM Revenue and Customs",
+        "aliases": [
+          "HMRC",
+          "HM Revenue"
+        ],
+        "domains": [
+          "gov.uk"
+        ],
+        "pay": [],
+        "source": "https://www.gov.uk/government/organisations/hm-revenue-customs"
+      },
+      {
+        "name": "Royal Mail",
+        "aliases": [
+          "Royal Mail"
+        ],
+        "domains": [
+          "royalmail.com"
+        ],
+        "pay": [],
+        "source": "https://www.royalmail.com"
+      },
+      {
+        "name": "DVLA",
+        "aliases": [
+          "DVLA",
+          "Driver and Vehicle Licensing Agency"
+        ],
+        "domains": [
+          "gov.uk"
+        ],
+        "pay": [],
+        "source": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency"
+      }
+    ]
+  },
+  "US": {
+    "name": "United States",
+    "report": [
+      {
+        "label": "Report to the FTC",
+        "how": "Report at reportfraud.ftc.gov",
+        "source": "https://reportfraud.ftc.gov"
+      },
+      {
+        "label": "Report internet crime to the FBI",
+        "how": "File a complaint at ic3.gov",
+        "source": "https://www.ic3.gov"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Internal Revenue Service",
+        "aliases": [
+          "IRS"
+        ],
+        "domains": [
+          "irs.gov"
+        ],
+        "pay": [],
+        "source": "https://www.irs.gov"
+      },
+      {
+        "name": "United States Postal Service",
+        "aliases": [
+          "USPS",
+          "US Postal Service"
+        ],
+        "domains": [
+          "usps.com"
+        ],
+        "pay": [],
+        "source": "https://www.usps.com"
+      }
+    ]
+  },
+  "PH": {
+    "name": "Philippines",
+    "report": [
+      {
+        "label": "CICC Inter-Agency Response Center",
+        "how": "Call 1326 or report at cicc.gov.ph",
+        "source": "https://cicc.gov.ph"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Bureau of Internal Revenue",
+        "aliases": [
+          "BIR"
+        ],
+        "domains": [
+          "bir.gov.ph"
+        ],
+        "pay": [],
+        "source": "https://www.bir.gov.ph"
+      },
+      {
+        "name": "GCash",
+        "aliases": [
+          "GCash",
+          "G-Cash"
+        ],
+        "domains": [
+          "gcash.com"
+        ],
+        "pay": [],
+        "source": "https://www.gcash.com"
+      }
+    ]
+  },
+  "ID": {
+    "name": "Indonesia",
+    "report": [
+      {
+        "label": "Check and report bank accounts",
+        "how": "Check or report a bank or e-wallet account at cekrekening.id",
+        "source": "https://cekrekening.id"
+      },
+      {
+        "label": "Report scam phone numbers",
+        "how": "Report a scam phone number at aduannomor.id",
+        "source": "https://aduannomor.id"
+      },
+      {
+        "label": "Indonesia Anti-Scam Centre (IASC)",
+        "how": "If you lost money to a scam, report at iasc.ojk.go.id (the only official IASC site)",
+        "source": "https://www.ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Waspada-Penipuan-Website-Mengatasnamakan-Indonesia-Anti-Scam-Centre-IASC.aspx"
+      },
+      {
+        "label": "OJK contact centre",
+        "how": "Call 157 or WhatsApp 081 157 157 157 about fraudulent financial offers or anyone posing as OJK",
+        "source": "https://ojk.go.id/id/berita-dan-kegiatan/publikasi/Pages/Jadwal-Operasional-Kontak-157.aspx"
+      }
+    ],
+    "orgs": [
+      {
+        "name": "Direktorat Jenderal Pajak",
+        "aliases": [
+          "DJP",
+          "Pajak"
+        ],
+        "domains": [
+          "pajak.go.id"
+        ],
+        "pay": [],
+        "source": "https://www.pajak.go.id"
+      },
+      {
+        "name": "Otoritas Jasa Keuangan",
+        "aliases": [
+          "OJK"
+        ],
+        "domains": [
+          "ojk.go.id"
+        ],
+        "pay": [],
+        "source": "https://www.ojk.go.id"
+      }
+    ]
+  }
+}

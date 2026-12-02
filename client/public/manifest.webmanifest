@@ -1,0 +1,30 @@
+{
+  "name": "SecondLook",
+  "short_name": "SecondLook",
+  "description": "Before you pay, take a second look. Check any message, letter or bill that asks you for money.",
+  "id": "/app",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#3D2BE0",
+  "theme_color": "#3D2BE0",
+  "categories": ["security", "finance", "utilities"],
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/brand/secondlook-mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "share_target": {
+    "action": "/app/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{ "name": "file", "accept": ["image/*", "application/pdf"] }]
+    }
+  },
+  "shortcuts": [{ "name": "Check a message", "url": "/app", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }] }]
+}

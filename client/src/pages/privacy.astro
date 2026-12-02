@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../site";
+---
+<Base title="Privacy · SecondLook" description="What SecondLook stores, for how long, and who processes it.">
+  <PageHero eyebrow="Privacy" title="Your messages, <span class='hl'>handled</span> carefully" lead="No accounts, no tracking, no selling. Here is exactly what happens to what you send." />
+  <section><div class="wrap prose">
+    <h2>What we store</h2>
+    <ul>
+      <li>The text you submit, after card numbers and anything typed after PIN, OTP, CVV or password are masked.</li>
+      <li>What the reader extracted, the evidence found, the verdict, the explanation and the drafted actions, so you can come back to a case by its link.</li>
+      <li>Approval decisions and step timings and costs, for the live trace.</li>
+    </ul>
+    <p>Photos and PDFs are sent to the AI model for reading and are not stored by SecondLook. Your recent checks list lives only in your own browser.</p>
+    <h2>Who processes it</h2>
+    <ul>
+      <li><b>Cloudflare</b> hosts the site, the API and the database.</li>
+      <li><b>Anthropic</b> runs the AI model (<code>claude-haiku-5-5</code>) through its API, which does not train on API data by default.</li>
+      <li>Links in your message are looked up at <b>RDAP</b> registries, and, when enabled, <b>Google Safe Browsing</b> and <b>abuse.ch URLhaus</b>. Only the link is sent, never your message.</li>
+    </ul>
+    <h2>What we never do</h2>
+    <p>We never ask for card numbers, PINs, passwords or one-time codes. We never send messages for you, never move money, and never sell or share data for advertising. There are no analytics cookies.</p>
+    <h2>Anyone with the link can see a case</h2>
+    <p>A case link is long and random, but anyone you share it with can open it. Do not share links to cases that contain personal details.</p>
+    <h2>Questions or deletion</h2>
+    <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the case link and we will delete it. This prototype follows the spirit of the Kenya Data Protection Act 2019 and the GDPR.</p>
+  </div></section>
+</Base>

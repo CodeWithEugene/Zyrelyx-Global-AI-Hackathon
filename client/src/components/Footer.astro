@@ -1,0 +1,56 @@
+---
+import { FOOTER, SITE } from "../site";
+import Skyline from "./Skyline.astro";
+import Logo from "./Logo.astro";
+---
+<div class="footer-sky" aria-hidden="false"><Skyline /></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="foot-logo"><Logo size={48} /></div>
+        <p class="muted-dark">{SITE.tagline}</p>
+        <p class="contact"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={SITE.github}>GitHub</a></p>
+      </div>
+      {FOOTER.map((col) => (
+        <nav aria-label={col.title}>
+          <h2 class="col-title">{col.title}</h2>
+          <ul>{col.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <p class="disclaimer">{SITE.disclaimer}</p>
+    <p class="fine">© 2026 SecondLook · Built in {SITE.city} by {SITE.builder} for the Zyrelyx Global AI Hackathon</p>
+  </div>
+</footer>
+
+<style>
+  /* Indigo footer: the skyline above is the same Indigo, so the city rises out of it. */
+  .site-footer { padding-block: 40px 32px; margin-top: 0; border-top: 0; background: var(--indigo); color: #fff; }
+  /* Phones and tablets: brand centred on top, then the four link columns two per row. Desktop: one row. */
+  .top { display: grid; gap: 36px 20px; grid-template-columns: 1fr 1fr; }
+  .brand { grid-column: 1 / -1; text-align: center; max-width: 420px; margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .top { grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+    .brand { grid-column: auto; text-align: start; margin-inline: 0; max-width: 360px; }
+  }
+  .foot-logo { display: flex; justify-content: center; margin-bottom: 16px; }
+  .foot-logo :global(.logo) { color: #fff; }
+  .foot-logo :global(.word span) { color: var(--lime); }
+  /* On the Indigo footer the tile turns white and the lenses Indigo, as on the Halisi on-indigo lockup. */
+  .foot-logo :global(.tile) { fill: #fff; }
+  .foot-logo :global(.rings) { stroke: var(--indigo); }
+  @media (min-width: 1024px) { .foot-logo { justify-content: start; } }
+  .site-footer a:focus-visible { outline-color: var(--lime); }
+  .muted-dark { color: rgb(255 255 255 / 0.88); }
+  .contact a { color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+  .col-title { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  @media (max-width: 1023px) { ul a { font-size: 15px; } .col-title { font-size: 13px; } }
+  ul a { color: #fff; text-decoration: none; }
+  ul a:hover { color: #fff; text-decoration: underline; }
+  .disclaimer { margin: 48px auto 0; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.25); color: rgb(255 255 255 / 0.88); font-size: 14px; max-width: 110ch; text-align: center; }
+  .fine { color: rgb(255 255 255 / 0.88); font-size: 13px; text-align: center; }
+  /* Indigo behind the SVG's bottom edge: at fractional heights its anti-aliased last row otherwise blends with the dark page into a visible seam. */
+  .footer-sky { margin-top: clamp(40px, 6vw, 80px); line-height: 0; margin-bottom: -1px; background: linear-gradient(transparent calc(100% - 6px), var(--indigo) 0); }
+</style>

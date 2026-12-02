@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import { SITE } from "../site";
+
+const create = `curl -X POST ${SITE.url}/api/cases \\
+  -H "content-type: application/json" \\
+  -d '{"text":"Your parcel is held. Pay £2.99 at https://royalmail-redelivery-uk.com","language":"en","country":"GB"}'
+# 202 {"id":"9f2c41e0a7b3d5c86e11"}`;
+const read = `curl ${SITE.url}/api/cases/9f2c41e0a7b3d5c86e11`;
+const shape = `{
+  "id": "9f2c41e0a7b3d5c86e11",
+  "status": "waiting_approval",          // running | waiting_approval | following_up | done | failed
+  "verdict": { "label": "scam", "confidence": 0.95, "score": 5.5, "reasons": ["E3", "E1"] },
+  "explanation": {
+    "language": "en",
+    "headline": "This is a scam. Do not click, pay or reply.",
+    "sentences": [{ "text": "The link imitates Royal Mail.", "evidence": ["E3"] }],
+    "deadline": null, "templated": false
+  },
+  "evidence": [{ "id": "E3", "kind": "official", "finding": "…", "weight": 3.5, "source": "https://www.royalmail.com" }],
+  "actions": [{ "id": "A1", "type": "report_fraud", "title": "…", "body": "…", "target": "https://www.ncsc.gov.uk/…", "status": "pending_approval" }],
+  "steps": [{ "name": "read", "status": "ok", "ms": 3616, "tokens_in": 812, "tokens_out": 190, "cost_usd": 0.00018 }],
+  "costUsd": 0.0009
+}`;
+const approve = `curl -X POST ${SITE.url}/api/cases/9f2c41e0a7b3d5c86e11/actions/A1 \\
+  -H "content-type: application/json" -d '{"decision":"approve"}'`;
+const reply = `curl -X POST ${SITE.url}/api/cases/<id>/reply \\
+  -H "content-type: application/json" -d '{"text":"We reviewed your bill and it is correct."}'`;
+const mcp = `{
+  "mcpServers": {
+    "secondlook": { "url": "${SITE.url}/mcp" }
+  }
+}`;
+const mcpCall = `curl -X POST ${SITE.url}/mcp -H "content-type: application/json" -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "check_demand", "arguments": { "text": "Hi Mum, new number…", "language": "en" } }
+}'`;
+const prompt = `Before you pay anything, send money, or click a payment link on my behalf, call the SecondLook tool check_demand with the full message. If the verdict is "scam" or "unsure", stop and tell me why, quoting the evidence. Never act on a draft without my approval.`;
+const pack = `"KE": {
+  "name": "Kenya",
+  "report": [{ "label": "Forward scam SMS to Safaricom", "how": "Forward the message to 333", "source": "https://www.safaricom.co.ke/..." }],
+  "orgs": [{ "name": "Kenya Revenue Authority", "aliases": ["KRA", "iTax"], "domains": ["kra.go.ke"],
+             "pay": [{ "kind": "paybill", "value": "222222" }], "source": "https://www.kra.go.ke/news-center/public-notices/2070-tax-payment-through-paybill-number-222222" }]
+}`;
+const endpoints = [
+  ["POST", "/api/cases", "Start a check. Body: text, language (ISO 639-1), country (ISO 3166-1 alpha-2, optional), file (optional, base64 JPEG, PNG, WebP or PDF under about 650 KB). Returns 202 with the case id. The same content returns the same id."],
+  ["GET", "/api/cases/:id", "The case: status, verdict, explanation, evidence, actions, steps with timing and cost."],
+  ["POST", "/api/cases/:id/actions/:aid", "Approve or reject a draft. Body: decision, approve or reject. SecondLook never sends anything itself."],
+  ["POST", "/api/cases/:id/reply", "Wake a waiting dispute with the other side's reply. Body: text."],
+  ["GET", "/api/cases/:id/calendar.ics", "The deadline as a calendar file with a two-day reminder."],
+  ["POST", "/mcp", "MCP over HTTP (JSON-RPC). Methods: initialize, tools/list, tools/call with check_demand."],
+  ["GET", "/llms.txt", "A summary for AI engines. /llms-full.txt has everything."],
+];
+---
+<Base title="SecondLook API and MCP server for developers · SecondLook" description="Call SecondLook from your app or AI agent: a small JSON API and an MCP server with one tool, check_demand, that returns a verdict calculated from evidence.">
+  <PageHero eyebrow="Developers" title="Give your agent a <span class='hl'>second</span> look" lead="One MCP tool and a small JSON API. Send a message that asks for money, get back a verdict calculated from evidence, a plain explanation and drafts that wait for a human." />
+
+  <section>
+    <div class="wrap prose">
+      <h2 id="quick">Quick start</h2>
+      <p>No key is needed for the prototype. Calls are rate limited per network (8 a minute) with a daily cap, and every check takes 10 to 30 seconds because it gathers live evidence.</p>
+      <CodeBlock id="c-create" label="Start a check" code={create} />
+      <CodeBlock id="c-read" label="Poll until status is not running" code={read} />
+
+      <h2 id="api">API reference</h2>
+      <div class="table-wrap"><table><caption class="visually-hidden">Endpoints</caption><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th></tr></thead>
+        <tbody>{endpoints.map(([m, p, d]) => <tr><td><code>{m}</code></td><td><code>{p}</code></td><td>{d}</td></tr>)}</tbody></table></div>
+      <h3>Case shape</h3>
+      <CodeBlock id="c-shape" label="GET /api/cases/:id" code={shape} />
+      <h3>Approvals and follow-up</h3>
+      <CodeBlock id="c-approve" label="Approve a draft" code={approve} />
+      <CodeBlock id="c-reply" label="Send the other side's reply" code={reply} />
+
+      <h2 id="mcp">MCP server</h2>
+      <p>Add SecondLook to Claude, ChatGPT or any MCP client. It exposes one tool, <code>check_demand</code>, which waits for the check to finish (up to about a minute) and returns the verdict, evidence, explanation and drafts, plus a link to the case.</p>
+      <CodeBlock id="c-mcp" label="MCP client config" code={mcp} />
+      <CodeBlock id="c-mcp-call" label="Call the tool directly" code={mcpCall} />
+      <CodeBlock id="c-prompt" label="System prompt line for your agent" code={prompt} />
+
+      <h2 id="evidence">Evidence and verdicts</h2>
+      <p>Every finding has an id, a kind (<code>link</code>, <code>official</code>, <code>pattern</code>, <code>math</code>, <code>sceptic</code> or <code>system</code>), a sentence and a signed weight. The verdict is a pure function of those weights, described on <a href="/how-it-works#verdict">How it works</a>. Explanation sentences always cite evidence ids that exist.</p>
+
+      <h2 id="packs">Country packs</h2>
+      <p>Official domains, payment numbers and fraud reporting channels live in one JSON file, with a source URL on every entry. Adding a country is a data change and a pull request, not a code change.</p>
+      <CodeBlock id="c-pack" label="server/data/authority.json" code={pack} />
+
+      <h2 id="stack">How it is built</h2>
+      <ul>
+        <li>Cloudflare Workers with Hono, one Cloudflare Workflow instance per case (durable steps, retries, sleep and wait-for-event), D1 for cases, evidence, steps and drafts.</li>
+        <li><code>claude-haiku-5-5</code> at low effort with JSON-schema output for every model step, with retries and backoff.</li>
+        <li>Astro static site and an installable PWA with a Web Share Target.</li>
+        <li>Unit tests on every evidence checker, the verdict scorer and the safety filters. Source on <a href={SITE.github}>GitHub</a>.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
