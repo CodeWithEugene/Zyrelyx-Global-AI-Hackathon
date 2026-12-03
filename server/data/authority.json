@@ -121,9 +121,10 @@
       {
         "name": "Income Tax Department",
         "aliases": [
-          "Income Tax",
           "ITD",
-          "IT Department"
+          "IT Department",
+          "Income Tax India",
+          "Income Tax Dept"
         ],
         "domains": [
           "incometax.gov.in",
@@ -221,7 +222,8 @@
           "Federal Inland Revenue Service"
         ],
         "domains": [
-          "nrs.gov.ng"
+          "nrs.gov.ng",
+          "firs.gov.ng"
         ],
         "pay": [],
         "source": "https://www.nrs.gov.ng"
@@ -400,7 +402,7 @@
         "name": "Direktorat Jenderal Pajak",
         "aliases": [
           "DJP",
-          "Pajak"
+          "DJP Online"
         ],
         "domains": [
           "pajak.go.id"

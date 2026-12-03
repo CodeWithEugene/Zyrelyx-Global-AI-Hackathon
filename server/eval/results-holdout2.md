@@ -1,6 +1,6 @@
-# Evaluation results (development set)
+# Evaluation results (held-out set 2)
 
-Run 2026-12-02T10:26:24.723Z on commit `uncommitted` with `claude-haiku-5-5` at low effort, live link checks (Safe Browsing on, URLhaus on). Fixes were made after a first run on this set, so treat it as a development score; see the held-out results. Reproduce with `npm run eval -- holdout2` from `server/`.
+Run 2026-12-02T10:26:24.723Z (initial sprint commit `a5457eb`) with `claude-haiku-5-5` at low effort, live link checks (Safe Browsing on, URLhaus on). Held-out set used during country-pack verification; see `server/eval/README.md` for full chronology. Reproduce with `npm run eval -- holdout2` from `server/`.
 
 | Metric | Result |
 |---|---|

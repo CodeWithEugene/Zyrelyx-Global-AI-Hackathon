@@ -10,6 +10,10 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
     <div class="wrap appbar-in">
       <Logo size={36} href="/app" label="SecondLook, new check" />
       <nav class="appnav" aria-label="App">
+        <button type="button" class="chip chip-soft app-theme" aria-label="Switch colour theme">
+          <span class="app-to-dark" aria-hidden="true">☾</span>
+          <span class="app-to-light" aria-hidden="true">☀</span>
+        </button>
         <button type="button" class="chip chip-soft install-chip" hidden>Install</button>
         <a class="chip chip-soft" href="/">About</a>
       </nav>
@@ -18,17 +22,18 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
 
   <div class="wrap app">
     <p class="banner err" role="alert" hidden></p>
+    <p class="visually-hidden case-live" aria-live="polite"></p>
 
-    <!-- NEW CHECK -->
     <section class="view view-new" aria-labelledby="new-title">
       <h1 id="new-title">What would you like to check?</h1>
-      <p class="lead">Paste a text, email or letter that asks you for money, or add a screenshot, photo or PDF.</p>
+      <p class="lead">Paste a text, email or letter that asks you for money, or add or paste a screenshot, photo or PDF.</p>
       <form class="check-form">
         <label class="visually-hidden" for="msg">Message</label>
-        <textarea id="msg" name="text" rows="6" maxlength="8000" placeholder="Paste the message here…"></textarea>
+        <textarea id="msg" name="text" rows="6" maxlength="8000" placeholder="Paste the message here, or press Ctrl+V / Cmd+V with a screenshot…"></textarea>
         <div class="file-row">
-          <label class="btn btn-ghost file-btn"><input type="file" name="file" accept="image/*,application/pdf" hidden />Add a photo or PDF</label>
+          <label class="btn btn-ghost file-btn"><input class="visually-hidden" type="file" name="file" accept="image/*,application/pdf" />Add a photo or PDF</label>
           <span class="file-name small muted" aria-live="polite"></span>
+          <button type="button" class="chip chip-soft file-clear" hidden>Remove</button>
         </div>
         <div class="selects">
           <label>Explain it in
@@ -44,36 +49,43 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
       <div class="samples">
         <p class="eyebrow">Or try a sample</p>
         <div class="sample-row">
-          <button type="button" class="chip chip-soft" data-sample="refund">Fake tax refund (Kenya)</button>
+          <button type="button" class="chip chip-soft" data-sample="refund">Fake tax refund (Kiswahili)</button>
           <button type="button" class="chip chip-soft" data-sample="bill">Wrong electricity bill</button>
-          <button type="button" class="chip chip-soft" data-sample="family">"New number" family message</button>
+          <button type="button" class="chip chip-soft" data-sample="family">"New number" family message (Português)</button>
           <button type="button" class="chip chip-soft" data-sample="parcel">Parcel fee with hidden AI trick</button>
         </div>
       </div>
       <section id="install" class="card install-card" aria-labelledby="install-title">
         <h2 id="install-title">Put SecondLook on your phone</h2>
-        <p class="muted install-text">Install it like an app. Then share any suspicious message straight into it from your phone's share menu.</p>
+        <p class="muted install-text">Install it like an app. Then share any suspicious message or screenshot straight into it from your phone's share menu.</p>
         <button type="button" class="btn btn-lime install-btn" hidden>Install SecondLook</button>
         <ol class="ios-steps small" hidden><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li></ol>
       </section>
       <section class="recent" hidden aria-labelledby="recent-title">
-        <h2 id="recent-title">Your recent checks</h2>
+        <div class="recent-head">
+          <h2 id="recent-title">Your recent checks</h2>
+          <button type="button" class="chip chip-soft recent-clear">Clear</button>
+        </div>
         <ul></ul>
       </section>
     </section>
 
-    <!-- CASE -->
-    <section class="view view-case" hidden aria-live="polite">
+    <section class="view view-case" hidden>
       <a class="arrow-link back" href="/app">← New check</a>
-      <div class="verdict card"><p class="eyebrow v-label">Checking…</p><h1 class="v-head">Reading the message</h1><p class="v-conf small"></p></div>
+      <div class="verdict card" dir="auto"><p class="eyebrow v-label">Checking…</p><h1 class="v-head">Reading the message</h1><p class="v-conf small"></p></div>
       <div class="case-grid">
         <div class="case-main">
-          <section class="explain card" hidden aria-labelledby="ex-title"><h2 id="ex-title">What this means</h2><ol class="sentences"></ol><p class="deadline" hidden></p></section>
-          <section class="actions" hidden aria-labelledby="act-title"><h2 id="act-title">Your next steps</h2><p class="small muted">Nothing is sent until you approve. Approving lets you copy or share it yourself.</p><div class="action-list"></div></section>
+          <details class="checked-msg card" hidden>
+            <summary>Checked message</summary>
+            <pre class="checked-text" dir="auto"></pre>
+          </details>
+          <section class="explain card" hidden aria-labelledby="ex-title"><h2 id="ex-title">What this means</h2><ol class="sentences" dir="auto"></ol><p class="deadline" hidden></p></section>
+          <section class="followup-result card" hidden aria-labelledby="fur-title"><h2 id="fur-title">Follow-up review</h2><p class="fu-summary" dir="auto"></p></section>
+          <section class="actions" hidden aria-labelledby="act-title"><h2 id="act-title">Your next steps</h2><p class="small muted">Nothing is sent until you approve. Approving lets you copy or share the message yourself.</p><div class="action-list"></div></section>
           <section class="followup card" hidden aria-labelledby="fu-title">
             <h2 id="fu-title">Waiting for their reply</h2>
-            <p class="muted">SecondLook checks back automatically in 14 days. If they reply sooner, paste it here and it will decide the next step.</p>
-            <form class="reply-form"><label class="visually-hidden" for="reply">Their reply</label><textarea id="reply" rows="3" placeholder="Paste their reply…" required></textarea><button class="btn btn-primary" type="submit">Review the reply</button></form>
+            <p class="muted fu-lead">SecondLook checks back automatically in 14 days. If they reply sooner, paste it here and it will decide the next step.</p>
+            <form class="reply-form"><label class="visually-hidden" for="reply">Their reply</label><textarea id="reply" rows="3" placeholder="Paste their reply…" required></textarea><button class="btn btn-primary reply-btn" type="submit">Review the reply</button></form>
           </section>
           <section class="evidence card" hidden aria-labelledby="ev-title"><h2 id="ev-title">Evidence</h2><ul class="ev-list"></ul></section>
         </div>
@@ -103,11 +115,19 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
 </script>
 
 <style is:global>
-  /* Global on purpose: the case view is rendered by script, which scoped styles cannot reach. Only this page loads it. */
   .app-body { background: var(--canvas); }
   .appbar { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--canvas) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-block: 10px; }
   .appbar-in { display: flex; align-items: center; justify-content: space-between; }
-  .appnav { display: flex; gap: 8px; } .appnav .chip { text-decoration: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; min-block-size: 40px; }
+  .appnav { display: flex; gap: 8px; align-items: center; } .appnav .chip { text-decoration: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; min-block-size: 40px; }
+  .app-theme { min-inline-size: 40px; justify-content: center; }
+  .app-to-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .app-to-dark { display: none; }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .app-to-light { display: inline; }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .app-to-dark { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .app-to-light { display: inline; }
+
   .app { padding-block: 28px 120px; display: grid; gap: 20px; max-inline-size: 1100px; }
   .view-new { display: grid; gap: 20px; max-inline-size: 720px; margin-inline: auto; inline-size: 100%; }
   .view[hidden], .banner[hidden] { display: none; }
@@ -119,13 +139,18 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
   .selects label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
   .file-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .file-btn { cursor: pointer; } .file-btn::before { content: none !important; }
+  .file-btn:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .file-clear { cursor: pointer; font: inherit; font-weight: 700; min-block-size: 36px; }
   .check-btn { justify-self: start; min-inline-size: 180px; }
-  .check-btn[disabled] { opacity: .6; cursor: progress; }
+  .check-btn[disabled], .reply-btn[disabled] { opacity: .6; cursor: progress; }
   .sample-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .sample-row button { cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; min-block-size: 40px; }
   .install-card { display: grid; gap: 8px; }
   .install-card h2 { font-size: 22px; margin: 0; }
   .ios-steps { margin: 0; padding-inline-start: 1.2em; }
+  .recent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .recent-head h2 { margin: 0; font-size: 22px; }
+  .recent-clear { cursor: pointer; font: inherit; font-weight: 700; min-block-size: 36px; }
   .recent ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .recent a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-s); text-decoration: none; background: var(--surface); }
   .banner { padding: 12px 16px; border-radius: var(--radius-s); border: 1px solid var(--loss); color: var(--loss); font-weight: 700; }
@@ -144,8 +169,11 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
   @media (min-width: 900px) { .case-grid { grid-template-columns: 1fr 320px; align-items: start; } .trace { position: sticky; top: 84px; } }
   .case-main { display: grid; gap: 20px; }
   .case-grid > *, .case-main > *, .view-case { min-inline-size: 0; }
-  .verdict h1, .action pre, .sentences li { overflow-wrap: anywhere; }
+  .verdict h1, .action pre, .sentences li, .checked-text { overflow-wrap: anywhere; }
   .card h2 { font-size: 22px; }
+  .checked-msg summary { cursor: pointer; font-weight: 800; font-size: 16px; }
+  .checked-text { white-space: pre-wrap; font: inherit; font-size: 14px; color: var(--muted); margin: 12px 0 0; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px; max-block-size: 180px; overflow: auto; }
+  .fu-summary { margin: 0; line-height: 1.5; }
   .sentences { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 10px; }
   .sentences li { line-height: 1.5; }
   .cite { font: 800 12px/1 ui-monospace, Menlo, monospace; border: 0; background: var(--indigo); color: #fff; padding: 4px 6px; border-radius: 6px; margin-inline-start: 6px; cursor: pointer; vertical-align: 2px; }
@@ -163,7 +191,7 @@ const countries = [["", "Detect from the message"], ["KE", "Kenya"], ["IN", "Ind
   .action h3 { margin: 0; font-size: 18px; }
   .action pre { white-space: pre-wrap; font: inherit; font-size: 15px; margin: 0; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px; max-block-size: 260px; overflow: auto; }
   .action .btn { min-block-size: 44px; padding: 8px 18px; font-size: 15px; }
-  .action .btn::before { content: none !important; }
+  .action .btn::before, .install-dialog .btn::before { content: none !important; }
   .action-status { font-size: 13px; font-weight: 800; }
   .reply-form { display: grid; gap: 10px; }
   .reply-form textarea { min-block-size: 90px; }

@@ -39,9 +39,9 @@
   </header>
   <fieldset class="a11y-size">
     <legend>Text size</legend>
-    <label><input type="radio" name="text" value="" checked /> <span>A</span></label>
-    <label><input type="radio" name="text" value="lg" /> <span class="lg">A</span></label>
-    <label><input type="radio" name="text" value="xl" /> <span class="xl">A</span></label>
+    <label><input type="radio" name="text" value="" aria-label="Default text size" checked /> <span aria-hidden="true">A</span></label>
+    <label><input type="radio" name="text" value="lg" aria-label="Large text size" /> <span class="lg" aria-hidden="true">A</span></label>
+    <label><input type="radio" name="text" value="xl" aria-label="Extra-large text size" /> <span class="xl" aria-hidden="true">A</span></label>
   </fieldset>
   <ul class="a11y-toggles">
     <li><label><span>Wider text spacing</span><input type="checkbox" switch name="spacing" /></label></li>
@@ -71,7 +71,7 @@
     stills().forEach((s) => { s.dataset.motionMedia = "1"; s.media = still ? "all" : "(prefers-reduced-motion: reduce)"; });
     document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
       if (still) v.pause();
-      v.closest("figure")?.querySelector(".film-toggle")?.setAttribute("aria-pressed", String(v.paused));
+      v.closest("figure, .hero")?.querySelector(".film-toggle")?.setAttribute("aria-pressed", String(v.paused));
     });
     panel.querySelectorAll<HTMLInputElement>("input").forEach((i) => {
       i.checked = i.type === "radio" ? (prefs.text ?? "") === i.value : !!prefs[i.name];
@@ -103,7 +103,6 @@
   const add = (cls: string, text: string) => {
     const p = document.createElement("p");
     p.className = `msg ${cls}`;
-    // Turn site paths like /real-price into links; everything else stays text (no HTML from the model).
     text.split(/(\s\/[a-z0-9\-/]+)/g).forEach((part) => {
       const m = /^(\s)(\/[a-z0-9\-/]+)$/.exec(part);
       if (m) { p.append(m[1]); const a = document.createElement("a"); a.href = m[2]; a.textContent = m[2]; p.append(a); }
@@ -210,4 +209,5 @@
   .a11y-toggles label { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-block-size: 44px; cursor: pointer; font-weight: 600; }
   .a11y-toggles input { inline-size: 22px; block-size: 22px; accent-color: var(--indigo); }
   .a11y-reset { align-self: start; min-block-size: 44px; padding: 8px 18px; }
+  .a11y-reset::before { content: none; }
 </style>

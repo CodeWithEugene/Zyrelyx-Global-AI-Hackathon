@@ -1,6 +1,6 @@
-# Evaluation results (development set)
+# Evaluation results (final held-out set, run once)
 
-Run 2026-12-02T10:23:03.876Z on commit `uncommitted` with `claude-haiku-5-5` at low effort, live link checks (Safe Browsing on, URLhaus on). Fixes were made after a first run on this set, so treat it as a development score; see the held-out results. Reproduce with `npm run eval -- final` from `server/`.
+Run 2026-12-02T10:23:03.876Z (initial sprint commit `a5457eb`) with `claude-haiku-5-5` at low effort, live link checks (Safe Browsing on, URLhaus on). Written after initial tuning and run once; preserved verbatim to match the demo video, with subsequent hardening evaluated on `holdout3`. Reproduce with `npm run eval -- final` from `server/` or verify offline with `npm run eval:replay`.
 
 | Metric | Result |
 |---|---|

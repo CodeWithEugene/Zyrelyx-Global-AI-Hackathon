@@ -12,3 +12,5 @@ coverage/
 docs/branding/video/**/renders/
 docs/branding/video/**/.hyperframes/
 docs/7.submission/*.zip
+.opencode/
+.ignore

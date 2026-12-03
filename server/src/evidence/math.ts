@@ -1,12 +1,11 @@
 import type { DemandRecord, Evidence } from "../schema.ts";
 
 const money = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
-const TOLERANCE = 1; // one currency unit, for rounding on printed bills
+const TOLERANCE = 1;
 
-/** Recomputes a bill from its own numbers. Never touches the scam score: it only says whether the arithmetic holds. */
 export function mathEvidence(record: DemandRecord): Omit<Evidence, "id">[] {
   const out: Omit<Evidence, "id">[] = [];
-  const items = record.lineItems;
+  const items = record.lineItems.filter((i) => !/^\s*(sub[- ]?total|total before (tax|vat))\s*$/i.test(i.label));
 
   const seen = new Map<string, number>();
   for (const item of items) {

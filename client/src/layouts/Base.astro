@@ -17,9 +17,8 @@ interface Props {
   chrome?: boolean;
 }
 const { title, description, lang = "en", alternate, jsonLd = [], noindex = false, bodyClass, chrome = true } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", SITE.url).href;
-// Per-page social card from scripts/og/build.py; falls back to the home card.
-const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const canonical = new URL(path, SITE.url).href;
 const ogName = path === "/" ? "home" : path.slice(1).replaceAll("/", "--");
 const ogImage = new URL(`/og/${existsSync(`public/og/${ogName}.png`) ? ogName : "home"}.png`, SITE.url).href;
 const ogAlt = `${title.split(" · ")[0]}: SecondLook, check any demand for money before you pay`;

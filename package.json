@@ -15,6 +15,7 @@
     "test": "npm test -w server",
     "typecheck": "npm run typecheck -w server",
     "eval": "npm run eval -w server",
+    "eval:replay": "npm run eval:replay -w server",
     "deploy": "npm run build -w client && npm run deploy -w server"
   },
   "allowScripts": {

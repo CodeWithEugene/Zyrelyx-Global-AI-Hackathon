@@ -1,2 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
 /gallery/*
   Access-Control-Allow-Origin: https://devpost.com

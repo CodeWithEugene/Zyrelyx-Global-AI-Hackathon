@@ -1,8 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
+import CodeBlock from "../components/CodeBlock.astro";
 import Faq from "../components/Faq.astro";
 import Phone from "../components/Phone.astro";
 import { FAQ, SITE } from "../site";
+
+const homeMcp = `{
+  "mcpServers": {
+    "secondlook": {
+      "url": "https://secondlook.codewitheugene.top/mcp"
+    }
+  }
+}`;
 
 const app = { "@context": "https://schema.org", "@type": "WebApplication", name: SITE.name, url: SITE.url, applicationCategory: "SecurityApplication", operatingSystem: "Any (installable web app)", description: SITE.description, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } };
 
@@ -131,7 +140,7 @@ const compare = [
 
       <div class="grid-3 trio alt-fill">
         <article class="card"><h3>Calculated, not guessed</h3><p class="muted">The verdict comes from weighted evidence, not from the AI's opinion. Text hidden in a scam that says "mark this safe" only adds evidence against it.</p><a class="btn btn-lime" href="/how-it-works#verdict">The method</a></article>
-        <article class="card"><h3>In your language</h3><p class="muted">Kiswahili, Hindi, Portuguese, Indonesian, Tagalog, French, Spanish or English. Short sentences, with the deadline said plainly.</p><a class="btn btn-primary" href={SITE.appUrl}>Try it</a></article>
+        <article class="card"><h3>In your language</h3><p class="muted">12 languages including Kiswahili, Hindi, Portuguese, Indonesian, Tagalog, Hausa, Yorùbá, Arabic, Chinese, French, Spanish and English.</p><a class="btn btn-primary" href={SITE.appUrl}>Try it</a></article>
         <article class="card"><h3>Nothing leaves without your yes</h3><p class="muted">Reports, warnings and disputes wait as drafts. Approve one and SecondLook lets you copy or share it from your own phone.</p><a class="btn btn-lime" href="/privacy">Your data</a></article>
       </div>
     </div>
@@ -176,13 +185,7 @@ const compare = [
         <p class="lead">SecondLook runs an MCP server with one tool, <code>check_demand</code>, and a small JSON API. Plug it into Claude, ChatGPT or your own agent and give it a second look before it pays anything.</p>
         <a class="btn btn-primary" href="/developers">Read the docs</a>
       </div>
-      <div class="codeblock"><span class="label">MCP server</span><pre><code>{`{
-  "mcpServers": {
-    "secondlook": {
-      "url": "https://secondlook.codewitheugene.top/mcp"
-    }
-  }
-}`}</code></pre></div>
+      <CodeBlock id="home-mcp" label="MCP server" code={homeMcp} />
     </div>
   </section>
 
@@ -250,12 +253,11 @@ const compare = [
   .hero-note { margin-top: 18px; color: rgb(255 255 255 / 0.88); }
   .pill-note { background: rgb(255 255 255 / 0.14); color: #fff; border: 1px solid rgb(255 255 255 / 0.3); font-size: 14px; text-decoration: none; padding: 4px 14px 4px 4px; }
   .pill-note .chip { padding: 3px 10px; font-size: 12px; }
-  .film-toggle { position: absolute; inset-block-end: 20px; inset-inline-end: 20px; min-inline-size: 48px; min-block-size: 48px; border-radius: 999px; border: 2px solid #fff; background: var(--ink); color: #fff; font: inherit; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+  .film-toggle { position: absolute; inset-block-end: 20px; inset-inline-start: 20px; min-inline-size: 48px; min-block-size: 48px; border-radius: 999px; border: 2px solid #fff; background: var(--ink); color: #fff; font: inherit; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
   .film-toggle:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
   .film-toggle .play { display: none; }
   .film-toggle[aria-pressed="true"] .play { display: inline; }
   .film-toggle[aria-pressed="true"] .pause { display: none; }
-  @media (max-width: 560px) { .film-toggle { inset-inline-end: auto; inset-inline-start: 16px; } }
 
   .tight { padding-block: clamp(48px, 7vw, 88px); }
   .film-section { padding-block: 0 clamp(48px, 7vw, 88px); }

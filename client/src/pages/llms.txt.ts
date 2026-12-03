@@ -7,10 +7,12 @@ export const GET: APIRoute = () => new Response(`# ${SITE.name}
 
 ## Pages
 - [Home](${SITE.url}/): what SecondLook does
+- [Open the app](${SITE.url}/app): check a message, bill, photo or PDF
 - [How it works](${SITE.url}/how-it-works): the evidence pipeline and how verdicts are calculated
 - [Developers](${SITE.url}/developers): JSON API and MCP server
 - [FAQ](${SITE.url}/faq)
 - [Privacy](${SITE.url}/privacy)
+- [Terms](${SITE.url}/terms)
 
 ## Optional
 - [Full text](${SITE.url}/llms-full.txt)

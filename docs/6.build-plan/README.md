@@ -17,7 +17,7 @@ The plan for turning [../4.solution](../4.solution) into a live product at **htt
 | Hero film | HyperFrames, 1920×1080, 30 fps, silent loop, about 18 s. iPhone-style frames on solid Indigo and Lime grounds showing the real app screens. Rendered to MP4 and WebM plus a poster. Source lives in `docs/branding/video/hero`. | The user asked for HyperFrames with iPhone frames on blue and green grounds |
 | OpenMontage | Used only if it adds something HyperFrames cannot (it is a heavy Python pipeline). The film itself is HyperFrames. | Keep the build small |
 | Frontend | Astro, static output, in `client/`. Marketing pages ship almost no JavaScript. The app page is one Astro page with a small TypeScript module, native `<dialog>`, `<details>` and popover. | Matches Halisi, fast, no UI library |
-| Backend | Cloudflare Worker in `server/`, with Workflows (durable case pipeline and follow-ups), D1 (cases, evidence, steps, actions), R2 (uploads, deleted after 7 days) and static assets (serves `client/dist`) | One deploy, one domain, no cold starts |
+| Backend | Cloudflare Worker in `server/`, with Workflows (durable case pipeline and follow-ups), D1 (cases, evidence, steps, actions; uploads processed ephemerally in memory and never stored in R2) and static assets (serves `client/dist`) | One deploy, one domain, no cold starts |
 | Model | `claude-haiku-5-5` for every model step, low effort, small `max_tokens`. No high-demand models. | The user asked for a low-demand model |
 | Secrets | The Anthropic key lives only in `server/.dev.vars` locally (ignored by git) and as a Wrangler secret in production | Never committed |
 | Domain | Worker custom domain `secondlook.codewitheugene.top` on the Cloudflare zone | One hostname for site, app and API |

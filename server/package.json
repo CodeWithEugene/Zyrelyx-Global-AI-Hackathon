@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "eval": "node eval/run.ts"
+    "eval": "node eval/run.ts",
+    "eval:replay": "node eval/replay.ts"
   },
   "dependencies": {
     "hono": "^4.13.23"

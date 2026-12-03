@@ -12,7 +12,7 @@
     { "name": "secondlook-case", "binding": "CASE_WORKFLOW", "class_name": "CaseWorkflow" }
   ],
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }],
-  "vars": { "MODEL": "claude-haiku-5-5", "DAILY_CASE_LIMIT": "100" },
+  "vars": { "MODEL": "claude-haiku-5-5", "DAILY_CASE_LIMIT": "500" },
   "routes": [{ "pattern": "secondlook.codewitheugene.top", "custom_domain": true }],
   "observability": { "enabled": true }
 }

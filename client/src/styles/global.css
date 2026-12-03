@@ -97,7 +97,7 @@ section { padding-block: clamp(48px, 6vw, 80px); }
 .btn.btn:hover, .btn.btn:focus-visible { color: var(--fill-fg); border-color: var(--fill); }
 .btn:hover::after, .btn:focus-visible::after { transform: scale(60) translateX(2px); }
 /* Arrows: a trailing arrow slides right; the download arrow drops */
-.btn:not(:has(.dl))::before { content: "→"; order: 2; font-weight: 800; transition: translate .3s ease-out; }
+.btn:not(:has(.dl))::before { content: "→" / ""; order: 2; font-weight: 800; transition: translate .3s ease-out; }
 .btn:hover::before, .btn:focus-visible::before { translate: 5px 0; }
 .btn .dl { flex: none; transition: translate .3s ease-out; }
 .btn:hover .dl, .btn:focus-visible .dl { translate: 0 3px; }
@@ -165,6 +165,7 @@ td.num, th.num { text-align: end; }
 /* Shiki dual themes follow the site theme (light-dark() on its CSS variables). */
 .shiki, .shiki span { color: light-dark(var(--shiki-light), var(--shiki-dark)) !important; background-color: transparent !important; }
 .copy-button[data-copied] { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+.copy-button[data-failed] { border-color: var(--loss); color: var(--loss); }
 .copy .tip { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; font-size: 12px; font-weight: 700; background: var(--lime); color: var(--ink); padding: 4px 8px; border-radius: 8px; opacity: 0; transition: opacity .15s; white-space: nowrap; pointer-events: none; }
 .copy .tip:not(:empty) { opacity: 1; }
 
@@ -200,6 +201,7 @@ td.num, th.num { text-align: end; }
 
 /* Utility */
 .visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus, .skip:focus-visible { position: fixed !important; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100; inline-size: auto; block-size: auto; clip-path: none; padding: 10px 18px; background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 999px; text-decoration: none; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 

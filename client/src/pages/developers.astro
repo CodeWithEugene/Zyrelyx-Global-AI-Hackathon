@@ -11,17 +11,23 @@ const create = `curl -X POST ${SITE.url}/api/cases \\
 const read = `curl ${SITE.url}/api/cases/9f2c41e0a7b3d5c86e11`;
 const shape = `{
   "id": "9f2c41e0a7b3d5c86e11",
-  "status": "waiting_approval",          // running | waiting_approval | following_up | done | failed
+  "createdAt": "2026-12-03 10:00:00",
+  "status": "waiting_approval",
+  "input": "Your parcel is held…",
+  "language": "en",
+  "country": "GB",
   "verdict": { "label": "scam", "confidence": 0.95, "score": 5.5, "reasons": ["E3", "E1"] },
   "explanation": {
     "language": "en",
     "headline": "This is a scam. Do not click, pay or reply.",
     "sentences": [{ "text": "The link imitates Royal Mail.", "evidence": ["E3"] }],
-    "deadline": null, "templated": false
+    "deadline": null,
+    "templated": false
   },
-  "evidence": [{ "id": "E3", "kind": "official", "finding": "…", "weight": 3.5, "source": "https://www.royalmail.com" }],
+  "evidence": [{ "id": "E3", "kind": "official", "finding": "…", "weight": 3.5, "source": "https://www.royalmail.com", "mathError": false }],
   "actions": [{ "id": "A1", "type": "report_fraud", "title": "…", "body": "…", "target": "https://www.ncsc.gov.uk/…", "status": "pending_approval" }],
-  "steps": [{ "name": "read", "status": "ok", "ms": 3616, "tokens_in": 812, "tokens_out": 190, "cost_usd": 0.00018 }],
+  "steps": [{ "name": "read", "status": "ok", "detail": "…", "ms": 3616, "tokens_in": 812, "tokens_out": 190, "cost_usd": 0.00018 }],
+  "followUpAt": null,
   "costUsd": 0.0009
 }`;
 const approve = `curl -X POST ${SITE.url}/api/cases/9f2c41e0a7b3d5c86e11/actions/A1 \\
@@ -45,12 +51,13 @@ const pack = `"KE": {
              "pay": [{ "kind": "paybill", "value": "222222" }], "source": "https://www.kra.go.ke/news-center/public-notices/2070-tax-payment-through-paybill-number-222222" }]
 }`;
 const endpoints = [
-  ["POST", "/api/cases", "Start a check. Body: text, language (ISO 639-1), country (ISO 3166-1 alpha-2, optional), file (optional, base64 JPEG, PNG, WebP or PDF under about 650 KB). Returns 202 with the case id. The same content returns the same id."],
-  ["GET", "/api/cases/:id", "The case: status, verdict, explanation, evidence, actions, steps with timing and cost."],
+  ["GET", "/api/health", "Health check returning { ok: true, model }."],
+  ["POST", "/api/cases", "Start a check. Body: text, language (ISO 639-1), country (ISO 3166-1 alpha-2, optional), file (optional, base64 JPEG, PNG, WebP or PDF under about 650 KB). Returns 202 with the case id."],
+  ["GET", "/api/cases/:id", "The case: status (running, waiting_approval, following_up, done, failed), verdict, explanation, evidence, actions, steps with timing and cost."],
   ["POST", "/api/cases/:id/actions/:aid", "Approve or reject a draft. Body: decision, approve or reject. SecondLook never sends anything itself."],
   ["POST", "/api/cases/:id/reply", "Wake a waiting dispute with the other side's reply. Body: text."],
   ["GET", "/api/cases/:id/calendar.ics", "The deadline as a calendar file with a two-day reminder."],
-  ["POST", "/mcp", "MCP over HTTP (JSON-RPC). Methods: initialize, tools/list, tools/call with check_demand."],
+  ["POST", "/mcp", "Streamable HTTP MCP (JSON-RPC with CORS). Methods: initialize, ping, tools/list, tools/call with check_demand."],
   ["GET", "/llms.txt", "A summary for AI engines. /llms-full.txt has everything."],
 ];
 ---
